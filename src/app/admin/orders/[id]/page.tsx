@@ -14,6 +14,7 @@ import {
   Check,
   ShieldCheck,
   FileText,
+  Mail,
 } from 'lucide-react';
 import { formatPrice } from '@/lib/utils';
 import { generateWhatsAppUrl } from '@/lib/whatsapp';
@@ -29,6 +30,7 @@ export default function AdminOrderDetailsPage() {
   const [status, setStatus] = useState('');
   const [notes, setNotes] = useState('');
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [resendingEmail, setResendingEmail] = useState(false);
 
   const loadOrder = async () => {
     try {
@@ -84,6 +86,26 @@ export default function AdminOrderDetailsPage() {
     setCopiedPhone(true);
     toast.success('Phone copied to clipboard');
     setTimeout(() => setCopiedPhone(false), 2000);
+  };
+
+  const handleResendOrderEmail = async () => {
+    if (!order) return;
+    setResendingEmail(true);
+    try {
+      const res = await fetch(`/api/admin/orders/${order.id}/resend-alert`, {
+        method: 'POST',
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        toast.error(data.error || 'Failed to resend order email');
+      } else {
+        toast.success(data.message || 'Order email sent to owner inbox');
+      }
+    } catch {
+      toast.error('Network error while sending email');
+    } finally {
+      setResendingEmail(false);
+    }
   };
 
   if (loading) {
@@ -151,7 +173,15 @@ export default function AdminOrderDetailsPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={handleResendOrderEmail}
+            disabled={resendingEmail}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+          >
+            <Mail className="h-3.5 w-3.5 text-himali-primary" />
+            <span>{resendingEmail ? 'Sending...' : 'Resend Email'}</span>
+          </button>
           <button
             onClick={copyCustomerPhone}
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
