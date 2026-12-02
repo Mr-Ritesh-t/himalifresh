@@ -16,6 +16,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { formatPrice } from '@/lib/utils';
+import { generateWhatsAppUrl } from '@/lib/whatsapp';
 import { toast } from 'sonner';
 
 export default function AdminOrderDetailsPage() {
@@ -101,9 +102,10 @@ export default function AdminOrderDetailsPage() {
     );
   }
 
-  const whatsappCustomerUrl = `https://wa.me/${order.phone.replace(/[^\d]/g, '')}?text=${encodeURIComponent(
+  const whatsappCustomerUrl = generateWhatsAppUrl(
+    order.phone,
     `Hello ${order.customerName}, regarding your Himali Fresh order enquiry #${order.orderNumber}...`
-  )}`;
+  );
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">

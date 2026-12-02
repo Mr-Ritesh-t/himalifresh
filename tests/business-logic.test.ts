@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { formatPrice, slugify, generateOrderNumber } from '@/lib/utils';
-import { buildWhatsAppOrderMessage, generateWhatsAppUrl } from '@/lib/whatsapp';
+import { buildWhatsAppOrderMessage, generateWhatsAppUrl, formatWhatsAppPhone } from '@/lib/whatsapp';
 import { checkoutSchema, productSchema, categorySchema, loginSchema } from '@/lib/validations';
 import { hashPassword, verifyPassword, createAdminToken, verifyAdminToken } from '@/lib/auth';
 
@@ -69,6 +69,14 @@ describe('2. WhatsApp Message & Order Formatting', () => {
     const message = 'Hello Himali Fresh';
     const url = generateWhatsAppUrl('+91 98320 78728', message);
     expect(url).toBe('https://wa.me/919832078728?text=Hello%20Himali%20Fresh');
+  });
+
+  it('automatically prepends +91 country code for 10-digit and 0-prefixed Indian phone numbers', () => {
+    expect(formatWhatsAppPhone('7477768499')).toBe('917477768499');
+    expect(formatWhatsAppPhone('07477768499')).toBe('917477768499');
+    expect(formatWhatsAppPhone('0091 74777 68499')).toBe('917477768499');
+    expect(formatWhatsAppPhone('9123456789')).toBe('919123456789');
+    expect(generateWhatsAppUrl('7477768499')).toBe('https://wa.me/917477768499');
   });
 });
 

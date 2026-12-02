@@ -1,4 +1,5 @@
 import { formatPrice } from './utils';
+import { formatWhatsAppPhone } from './whatsapp';
 
 function escapeHtml(value: string | null | undefined): string {
   if (!value) return '';
@@ -297,7 +298,7 @@ export async function sendAdminNewOrderAlert(params: {
     <div class="info-box">
       <div><strong>Order Number:</strong> #${orderNumber}</div>
       <div><strong>Customer:</strong> ${customerName}</div>
-      <div><strong>Phone:</strong> <a href="tel:${phone}">${phone}</a> | <a href="https://wa.me/${phone.replace(/[^\d]/g, '')}">Open WhatsApp</a></div>
+      <div><strong>Phone:</strong> <a href="tel:${phone}">${phone}</a> | <a href="https://wa.me/${formatWhatsAppPhone(phone)}">Open WhatsApp</a></div>
       ${customerEmail ? `<div><strong>Email:</strong> ${customerEmail}</div>` : ''}
       <div><strong>Delivery Address:</strong> ${address}, ${city} - ${pincode}</div>
       <div><strong>Total Amount:</strong> <span style="font-size: 16px; font-weight: bold; color: #064B32;">${formatPrice(totalAmount)}</span></div>

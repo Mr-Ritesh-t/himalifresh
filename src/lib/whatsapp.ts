@@ -43,8 +43,25 @@ ${itemsText}
 _Note: I have submitted this order enquiry on Himali Fresh. Please confirm product availability, payment, and delivery schedule._`;
 }
 
-export function generateWhatsAppUrl(whatsappNumber: string, message: string): string {
-  const cleanedNumber = whatsappNumber.replace(/[^\d]/g, '');
+export function formatWhatsAppPhone(phone: string): string {
+  let digits = phone.replace(/[^\d]/g, '');
+  if (digits.startsWith('00')) {
+    digits = digits.slice(2);
+  }
+  if (digits.length === 11 && digits.startsWith('0')) {
+    digits = digits.slice(1);
+  }
+  if (digits.length === 10) {
+    return `91${digits}`;
+  }
+  return digits;
+}
+
+export function generateWhatsAppUrl(whatsappNumber: string, message?: string): string {
+  const cleanedNumber = formatWhatsAppPhone(whatsappNumber);
+  if (!message) {
+    return `https://wa.me/${cleanedNumber}`;
+  }
   const encodedMessage = encodeURIComponent(message);
   return `https://wa.me/${cleanedNumber}?text=${encodedMessage}`;
 }

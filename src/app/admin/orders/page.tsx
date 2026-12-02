@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Search, ShoppingBag, Eye, MessageSquare, ArrowUpDown, Download } from 'lucide-react';
 import { formatPrice } from '@/lib/utils';
+import { generateWhatsAppUrl } from '@/lib/whatsapp';
 import { toast } from 'sonner';
 
 export default function AdminOrdersPage() {
@@ -188,7 +189,7 @@ export default function AdminOrdersPage() {
                   {/* Action buttons */}
                   <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
                     <a
-                      href={`https://wa.me/${ord.phone.replace(/[^\d]/g, '')}`}
+                      href={generateWhatsAppUrl(ord.phone)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-800 font-semibold hover:bg-emerald-100 transition-colors"
@@ -280,7 +281,7 @@ export default function AdminOrdersPage() {
                       <td className="py-3 px-4 text-right">
                         <div className="flex items-center justify-end gap-2">
                           <a
-                            href={`https://wa.me/${ord.phone.replace(/[^\d]/g, '')}`}
+                            href={generateWhatsAppUrl(ord.phone)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="p-1 text-emerald-600 hover:text-emerald-800"
