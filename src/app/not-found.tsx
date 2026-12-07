@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Page Not Found | Himali Fresh',
+  title: 'Page Not Found',
   description: 'The page you are looking for cannot be found. Explore authentic Himalayan organic products, spices, mushrooms, and teas at Himali Fresh.',
 };
 

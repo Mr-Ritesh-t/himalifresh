@@ -5,6 +5,26 @@ import { jwtVerify } from 'jose';
 const SCANNER_PROBE_REGEX =
   /(^\/\.(?!well-known)|^\/(?:laravel|wp|backend|instance|\.aws|\.git)\/|\.env|\.yml$|\.yaml$|\.bak$|\.properties$|\.sql$|\/actuator|\/docker-compose|\/terraform|\/credentials\.json|\/serviceAccountKey\.json|\/secrets\.json|\/awsconfiguration\.json|\/amplifyconfiguration\.json|\/appsettings\.json)/i;
 
+// Legacy platform URLs still indexed in Google -> 301 to canonical routes
+const LEGACY_REDIRECTS: Record<string, string> = {
+  '/shop/rice&flours': '/shop/rice-grains-flours',
+  '/shop/dehyderateditems': '/shop/himalayan-traditional-products',
+  '/product/21308302/sel-roti-6-pcs-': '/product/sel-roti-6-pcs',
+  '/product/20462828/titoura--1-pkt-': '/product/titoura',
+  '/product/27725838/atta-thukpa-300-gms-': '/product/atta-thukpa',
+};
+
+const NOINDEX_ROUTES = [
+  '/account',
+  '/cart',
+  '/checkout',
+  '/order-success',
+  '/login',
+  '/register',
+  '/forgot-password',
+  '/reset-password',
+];
+
 function getJwtSecret(): Uint8Array {
   const secret = process.env.JWT_SECRET;
   if (!secret && process.env.NODE_ENV === 'production') {
@@ -16,11 +36,24 @@ function getJwtSecret(): Uint8Array {
 }
 
 export async function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
 
   // 1. Instantly reject automated vulnerability scanners without loading Next.js SSR
   if (SCANNER_PROBE_REGEX.test(pathname)) {
     return new Response(null, { status: 404 });
+  }
+
+  // 2. Canonicalize www -> apex https://himalifresh.com and 301-redirect legacy indexed URLs in one hop
+  const host = (request.headers.get('host') || request.nextUrl.host || '').toLowerCase().split(':')[0];
+  const isWwwHost = host === 'www.himalifresh.com';
+  const legacyTarget = LEGACY_REDIRECTS[pathname.toLowerCase()];
+
+  if ((isWwwHost && !pathname.startsWith('/.well-known/')) || legacyTarget) {
+    const targetOrigin =
+      isWwwHost || host === 'himalifresh.com' ? 'https://himalifresh.com' : request.nextUrl.origin;
+    const targetPath = legacyTarget || pathname;
+    const targetSearch = legacyTarget ? '' : search;
+    return NextResponse.redirect(`${targetOrigin}${targetPath}${targetSearch}`, 301);
   }
 
   // 2. Protect admin UI routes (except public admin auth pages like /admin/login, /admin/forgot-password)
@@ -73,7 +106,11 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+  if (NOINDEX_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`))) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+  return response;
 }
 
 export const config = {

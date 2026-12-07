@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contact Us & Store Support | Himali Fresh',
+  title: 'Contact Us & Store Support',
   description:
     'Contact Himali Fresh in Siliguri for customer care, order enquiries, or bulk Himalayan product orders. Call / WhatsApp +91 74777 68499 or email himalifresh@gmail.com.',
   alternates: {

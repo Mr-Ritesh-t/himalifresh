@@ -11,7 +11,7 @@ import { Mountain, Sprout, HeartHandshake, ShieldCheck, ArrowRight, MapPin } fro
 export const revalidate = 300; // 5 minute ISR cache for fast static delivery
 
 export const metadata: Metadata = {
-  title: 'Our Story & Heritage | Himali Fresh',
+  title: 'Our Story & Heritage',
   description:
     'Discover the story of Himali Fresh in Siliguri. Sourcing pure Himalayan food products, pickles, organic teas, and artisan delicacies directly from indigenous hill farmers.',
   alternates: {

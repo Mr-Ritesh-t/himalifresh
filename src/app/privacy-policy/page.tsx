@@ -6,7 +6,7 @@ import { MobileNav } from '@/components/layout/MobileNav';
 import { ShieldCheck, Lock, FileText, UserCheck, AlertCircle, Mail, Phone, MapPin } from 'lucide-react';
 
 export const metadata = {
-  title: 'Privacy Policy | Himali Fresh',
+  title: 'Privacy Policy',
   description: 'Learn how Himali Fresh collects, protects, uses, and respects your personal data and privacy standards.',
 };
 

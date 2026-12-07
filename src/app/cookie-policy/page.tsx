@@ -6,7 +6,7 @@ import { MobileNav } from '@/components/layout/MobileNav';
 import { Cookie, Shield, CheckCircle } from 'lucide-react';
 
 export const metadata = {
-  title: 'Cookie Policy | Himali Fresh',
+  title: 'Cookie Policy',
   description: 'Understand how Himali Fresh uses cookies and how you can manage your preferences.',
 };
 

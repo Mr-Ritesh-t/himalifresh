@@ -6,7 +6,7 @@ import { MobileNav } from '@/components/layout/MobileNav';
 import { Ban, AlertCircle, ShieldAlert, CheckCircle2, MessageSquare, Clock } from 'lucide-react';
 
 export const metadata = {
-  title: 'No Return & No Refund Policy | Himali Fresh',
+  title: 'No Return & No Refund Policy',
   description: 'Strict No Return, No Replacement, and No Refund policy for consumable and perishable Himalayan food products.',
 };
 

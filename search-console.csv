@@ -1,0 +1,30 @@
+Top pages,Clicks,Impressions,CTR,Position,Audit_Flag
+https://himalifresh.com/,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Check canonical host (www vs non-www)
+https://himalifresh.com/shop,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Currently indexed on www.himalifresh.com; consolidate host
+https://himalifresh.com/shop/pickles-traditional-foods,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Currently indexed on http://www; force HTTPS 301
+https://himalifresh.com/shop/titoura-local-snacks,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Priority 1: add 'Titaura' spelling in title/H1
+https://himalifresh.com/shop/spices-seasonings,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Priority 1: add 'Timur/Timbur'; fix 25g vs 50g Rs 60 price bug
+https://himalifresh.com/shop/organic-products,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Caution: Rs 750/500g honey priced above certified rivals
+https://himalifresh.com/shop/beverages-squashes,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Currently indexed on http://www; lead with 1L fruit squashes
+https://himalifresh.com/shop/rice-grains-flours,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Redirect legacy /shop/Rice&Flours?cid=4491656 here
+https://himalifresh.com/shop/dairy-products,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Priority 1: include 'Churpi' & 'Chhurpi' spellings
+https://himalifresh.com/shop/noodles-packaged-foods,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Target Nepali/Himalayan noodles; hold Wai Wai & Buldak
+https://himalifresh.com/shop/himalayan-traditional-products,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Redirect legacy /shop/DehyderatedItems?cid=5824037 here
+https://himalifresh.com/shop/handicrafts-accessories,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Lead with Doko/Nanglo bamboo crafts; Khukuri secondary
+https://himalifresh.com/shop/fresh-vegetables,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Scope to Siliguri specialty hill produce (Ningro/Iskus/Sisnu)
+https://himalifresh.com/product/dalle-chilli-in-oil-200-g,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Flagship SKU (Rs 140); currently indexed on http://
+https://himalifresh.com/product/dalle-chilli-paste,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Flagship SKU (Rs 160/200g); currently indexed on http://
+https://himalifresh.com/product/dried-dalle-chillies,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Flagship SKU (Rs 100/50g); verify schema & internal links
+https://himalifresh.com/product/titoura,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Flagship SKU (Rs 30); currently indexed on http://
+https://himalifresh.com/product/chhurpi-hard-cheese-100-g,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Flagship SKU (Rs 120/100g); audit 100g/150g/250g cannibalization
+https://himalifresh.com/product/chhurpi-hard-cheese-250-g,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Flagship SKU (Rs 300/250g); consolidate or differentiate copy
+https://himalifresh.com/product/gundruk-100-g,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Flagship SKU (Rs 70/100g); link from category FAQ
+https://himalifresh.com/product/doko-traditional-bamboo-basket,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,ALREADY RANKING (Rs 150); indexed on http:// - force HTTPS 301
+https://himalifresh.com/product/kinema-fermented-soyabean-pickle,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Indexed on http://; force HTTPS 301
+https://himalifresh.com/about,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Fix duplicate title suffix '| Himali Fresh | Himali Fresh'; add founder bio
+https://himalifresh.com/contact,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Fix duplicate title suffix '| Himali Fresh | Himali Fresh'
+https://himalifresh.com/track,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,Fix duplicate title suffix '| Himali Fresh | Himali Fresh'
+https://himalifresh.com/account,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,DE-INDEX: utility route currently indexed in Google
+https://www.himalifresh.com/shop/Rice&Flours?cid=4491656,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,LEGACY URL: 301 redirect to /shop/rice-grains-flours
+https://www.himalifresh.com/shop/DehyderatedItems?cid=5824037,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,LEGACY URL: 301 redirect to /shop/himalayan-traditional-products
+https://himalifresh.com/product/21308302/Sel-Roti-6-Pcs-,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,PENDING_GSC_EXPORT,LEGACY URL: 301 redirect to active Sel Roti product page

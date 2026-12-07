@@ -6,7 +6,7 @@ import { MobileNav } from '@/components/layout/MobileNav';
 import { CheckCircle2, Shield, AlertTriangle, Truck, HelpCircle } from 'lucide-react';
 
 export const metadata = {
-  title: 'Terms and Conditions | Himali Fresh',
+  title: 'Terms and Conditions',
   description: 'Understand the terms governing your purchases, pricing transparency, and order fulfillment at Himali Fresh.',
 };
 

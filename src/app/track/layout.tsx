@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Track Your Order | Himali Fresh',
+  title: 'Track Your Order',
   description:
     'Track your Himali Fresh order in real-time. View current delivery status, dispatch details, and courier tracking information.',
   alternates: {
