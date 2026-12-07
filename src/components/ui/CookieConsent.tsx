@@ -25,6 +25,7 @@ export function CookieConsent() {
   const handleConsent = (level: 'all' | 'essential') => {
     try {
       localStorage.setItem(STORAGE_KEY, level);
+      window.dispatchEvent(new CustomEvent('himali:cookie-consent', { detail: level }));
     } catch {
       // ignore
     }

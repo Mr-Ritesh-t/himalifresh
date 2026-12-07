@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useState, useMemo } from 'react';
 import { CartItem } from '@/types';
 import { toast } from 'sonner';
+import { trackClarityEvent } from '@/components/analytics/MicrosoftClarity';
 
 interface CartContextType {
   items: CartItem[];
@@ -101,6 +102,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         },
       },
     });
+    trackClarityEvent('add_to_cart');
   };
 
   const removeFromCart = (productId: string) => {

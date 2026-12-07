@@ -11,6 +11,7 @@ import { Footer } from '@/components/layout/Footer';
 import { MobileNav } from '@/components/layout/MobileNav';
 import { MessageSquare, ArrowLeft, ShieldCheck, CheckCircle2, AlertCircle, UserCheck, MapPin, Loader2, X, Edit2, Truck, ShoppingBag } from 'lucide-react';
 import { toast } from 'sonner';
+import { trackClarityEvent } from '@/components/analytics/MicrosoftClarity';
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -224,6 +225,7 @@ export default function CheckoutPage() {
 
       // Order created successfully in database!
       const { order, whatsappUrl } = data;
+      trackClarityEvent('order_submitted');
 
       // Clear the shopping cart
       clearCart();
