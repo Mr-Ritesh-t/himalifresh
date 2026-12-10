@@ -8,7 +8,7 @@ import { Footer } from '@/components/layout/Footer';
 import { MobileNav } from '@/components/layout/MobileNav';
 import { Mountain, Sprout, HeartHandshake, ShieldCheck, ArrowRight, MapPin } from 'lucide-react';
 
-export const revalidate = 300; // 5 minute ISR cache for fast static delivery
+export const revalidate = 600; // 10 minute ISR cache for fast static delivery
 
 export const metadata: Metadata = {
   title: 'Our Story & Heritage',
@@ -52,7 +52,7 @@ export default async function AboutPage() {
         <section className="relative overflow-hidden bg-himali-dark py-20 text-white">
           <div className="absolute inset-0 z-0 opacity-40">
             <Image
-              src="/images/herobanner.png"
+              src="/images/herobanner.webp"
               alt="Himalayan Mountain Range"
               fill
               priority
@@ -106,7 +106,7 @@ export default async function AboutPage() {
 
               <div className="relative aspect-4/3 w-full rounded-3xl overflow-hidden shadow-card border-2 border-white">
                 <Image
-                  src="/images/herobanner.png"
+                  src="/images/herobanner.webp"
                   alt="Himalayan Produce and Mountain View"
                   fill
                   className="object-cover"

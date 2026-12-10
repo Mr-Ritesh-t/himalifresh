@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { Inter, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/components/Providers';
@@ -143,27 +144,26 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable} scroll-smooth`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-4J97BXZK37" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); if (!window.location.pathname.startsWith('/admin')) { gtag('config', 'G-4J97BXZK37'); }`,
-          }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGlobal) }}
         />
-        <script
-          defer
+      </head>
+      <body suppressHydrationWarning className="min-h-screen flex flex-col justify-between selection:bg-himali-gold selection:text-himali-dark">
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-4J97BXZK37"
+          strategy="lazyOnload"
+        />
+        <Script id="gtag-init" strategy="lazyOnload">
+          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); if (!window.location.pathname.startsWith('/admin')) { gtag('config', 'G-4J97BXZK37'); }`}
+        </Script>
+        <Script
           src="https://www.boosthis.com/kit.js"
+          strategy="lazyOnload"
           data-key="bksend_3ab86b26b8f75c77f63e3138de348679c88d4693a895ff96e0d25b04089cf8e3"
           data-install="761b088a-10e6-49b5-89ad-afc0db6b2727"
           data-project="himalifresh"
         />
-      </head>
-      <body suppressHydrationWarning className="min-h-screen flex flex-col justify-between selection:bg-himali-gold selection:text-himali-dark">
         {/* Skip to content link for keyboard and screen-reader accessibility */}
         <a
           href="#main-content"

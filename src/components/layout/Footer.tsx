@@ -120,9 +120,9 @@ export function Footer({ settings: initialSettings }: FooterProps) {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-serif text-base font-semibold text-himali-gold mb-4">
+            <h2 className="font-serif text-base font-semibold text-himali-gold mb-4">
               Explore
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-sm text-emerald-100/80">
               <li>
                 <Link href="/" prefetch={false} className="hover:text-white transition-colors">
@@ -164,9 +164,9 @@ export function Footer({ settings: initialSettings }: FooterProps) {
 
           {/* Product Categories */}
           <div>
-            <h4 className="font-serif text-base font-semibold text-himali-gold mb-4">
+            <h2 className="font-serif text-base font-semibold text-himali-gold mb-4">
               Categories
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-sm text-emerald-100/80">
               <li>
                 <Link href="/shop/pickles-traditional-foods" prefetch={false} className="hover:text-white transition-colors">
@@ -203,9 +203,9 @@ export function Footer({ settings: initialSettings }: FooterProps) {
 
           {/* Contact Details */}
           <div>
-            <h4 className="font-serif text-base font-semibold text-himali-gold mb-4">
+            <h2 className="font-serif text-base font-semibold text-himali-gold mb-4">
               Contact Us
-            </h4>
+            </h2>
             <ul className="space-y-3 text-sm text-emerald-100/80">
               <li className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 shrink-0 text-himali-gold mt-1" />

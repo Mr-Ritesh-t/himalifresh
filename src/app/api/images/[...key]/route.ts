@@ -36,7 +36,7 @@ export async function GET(
 
     const headers: Record<string, string> = {
       'Content-Type': res.headers.get('content-type') || 'image/jpeg',
-      'Cache-Control': 'public, max-age=86400, s-maxage=2592000, stale-while-revalidate=604800',
+      'Cache-Control': 'public, max-age=2592000, s-maxage=2592000, stale-while-revalidate=604800',
       'X-Content-Type-Options': 'nosniff',
     };
     const contentLength = res.headers.get('content-length');

@@ -48,9 +48,9 @@ export function TrustBadges() {
                   <Icon className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-[10px] sm:text-sm font-semibold text-gray-800 leading-tight">
+                  <p className="text-[10px] sm:text-sm font-semibold text-gray-800 leading-tight">
                     {badge.title}
-                  </h4>
+                  </p>
                   <p className="hidden sm:block text-xs text-gray-500 leading-tight mt-0.5">
                     {badge.subtitle}
                   </p>

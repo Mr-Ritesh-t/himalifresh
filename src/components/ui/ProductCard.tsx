@@ -22,7 +22,7 @@ export function ProductCard({ product }: ProductCardProps) {
       <div className="relative w-full overflow-hidden bg-[#FAF5EB]" style={{ aspectRatio: '1/1' }}>
         <Link href={`/product/${product.slug}`} prefetch={false} className="block h-full w-full">
           <Image
-            src={product.mainImageUrl || '/images/herobanner.png'}
+            src={product.mainImageUrl || '/images/herobanner.webp'}
             alt={product.name}
             fill
             sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 16vw"
@@ -55,7 +55,7 @@ export function ProductCard({ product }: ProductCardProps) {
         </Link>
 
         {/* Weight */}
-        <p className="mt-0.5 text-[9px] sm:text-[11px] text-gray-400">
+        <p className="mt-0.5 text-[9px] sm:text-[11px] text-gray-600">
           ({product.weight})
         </p>
 
@@ -70,10 +70,10 @@ export function ProductCard({ product }: ProductCardProps) {
           disabled={!product.isAvailable}
           aria-label={
             !product.isAvailable
-              ? `${product.name} is out of stock`
+              ? `Out of Stock — ${product.name}`
               : existingInCart
-              ? `${product.name} in cart, count ${existingInCart.quantity}`
-              : `Add ${product.name} to cart`
+              ? `Added (${existingInCart.quantity}) — ${product.name}`
+              : `Add to Cart — ${product.name}`
           }
           className={`mt-2 flex items-center justify-center gap-1 w-full rounded-full border py-1 sm:py-1.5 px-1 sm:px-2 text-[10px] sm:text-xs font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#064B32] ${
             !product.isAvailable

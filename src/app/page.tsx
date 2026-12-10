@@ -10,7 +10,7 @@ import { CategoryCard } from '@/components/ui/CategoryCard';
 import { TrustBadges } from '@/components/ui/TrustBadges';
 import { ArrowRight, ShoppingCart, Play, Star, MessageSquare } from 'lucide-react';
 
-export const revalidate = 60;
+export const revalidate = 600;
 
 async function getHomepageData() {
   try {
@@ -47,7 +47,8 @@ export default async function HomePage() {
   const heroDescription =
     settings?.homepageDescription ||
     'Traditional flavours, organic goodness and handcrafted products from the Himalayas.';
-  const heroImage = settings?.heroImageUrl || '/images/herobanner.png';
+  const rawHeroImage = settings?.heroImageUrl || '/images/herobanner.webp';
+  const heroImage = rawHeroImage === '/images/herobanner.png' ? '/images/herobanner.webp' : rawHeroImage;
   const whatsappNumber = settings?.whatsappNumber || '917477768499';
 
   return (
@@ -56,9 +57,9 @@ export default async function HomePage() {
 
       <main className="flex-1">
 
-        {/* ════════════════════════════════════════════
+        {/*════════════════════════════════════════════
             HERO BANNER — text left, image right
-        ════════════════════════════════════════════ */}
+           ════════════════════════════════════════════ */}
         <section className="relative overflow-hidden bg-[#F8F0E4]" style={{ minHeight: '420px' }}>
           {/* Full-bleed background — Himalayan landscape, natural with zero overlay lines */}
           <div className="absolute inset-0 z-0">
@@ -252,7 +253,7 @@ export default async function HomePage() {
               </div>
               <div className="relative aspect-video lg:aspect-square w-full rounded-2xl overflow-hidden shadow-2xl border-2 border-white/10">
                 <Image
-                  src="/images/storybanner.jpeg"
+                  src="/images/storybanner.webp"
                   alt="Himalayan Products"
                   fill
                   className="object-cover"
