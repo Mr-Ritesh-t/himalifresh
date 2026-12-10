@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Phone, Mail, MapPin, MessageSquare, Instagram, Facebook } from 'lucide-react';
+import { fetchSharedSettings } from '@/lib/settings-client';
 
 interface FooterProps {
   settings?: {
@@ -25,14 +26,9 @@ export function Footer({ settings: initialSettings }: FooterProps) {
     if (initialSettings) {
       setSettings(initialSettings);
     } else {
-      fetch('/api/settings')
-        .then((res) => res.json())
-        .then((data) => {
-          if (data?.success && data?.settings) {
-            setSettings(data.settings);
-          }
-        })
-        .catch(() => {});
+      fetchSharedSettings().then((fetched) => {
+        if (fetched) setSettings(fetched);
+      });
     }
   }, [initialSettings]);
 
@@ -62,7 +58,7 @@ export function Footer({ settings: initialSettings }: FooterProps) {
         <div className="grid grid-cols-1 gap-6 sm:gap-10 md:grid-cols-2 lg:grid-cols-5">
           {/* Brand Info */}
           <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-3 mb-4">
+            <Link href="/" prefetch={false} className="flex items-center gap-3 mb-4">
               <div className="relative h-14 w-14 rounded-full overflow-hidden border-2 border-himali-gold/60">
                 <Image
                   src={logoUrl}
@@ -129,37 +125,37 @@ export function Footer({ settings: initialSettings }: FooterProps) {
             </h4>
             <ul className="space-y-2.5 text-sm text-emerald-100/80">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <Link href="/" prefetch={false} className="hover:text-white transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/shop" className="hover:text-white transition-colors">
+                <Link href="/shop" prefetch={false} className="hover:text-white transition-colors">
                   All Products
                 </Link>
               </li>
               <li>
-                <Link href="/track" className="hover:text-white transition-colors">
+                <Link href="/track" prefetch={false} className="hover:text-white transition-colors">
                   Track Your Order
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">
+                <Link href="/about" prefetch={false} className="hover:text-white transition-colors">
                   About Our Heritage
                 </Link>
               </li>
               <li>
-                <Link href="/cart" className="hover:text-white transition-colors">
+                <Link href="/cart" prefetch={false} className="hover:text-white transition-colors">
                   Shopping Cart
                 </Link>
               </li>
               <li>
-                <Link href="/account" className="hover:text-white transition-colors">
+                <Link href="/account" prefetch={false} className="hover:text-white transition-colors">
                   Customer Account / Orders
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
+                <Link href="/contact" prefetch={false} className="hover:text-white transition-colors">
                   Contact Us
                 </Link>
               </li>
@@ -173,32 +169,32 @@ export function Footer({ settings: initialSettings }: FooterProps) {
             </h4>
             <ul className="space-y-2.5 text-sm text-emerald-100/80">
               <li>
-                <Link href="/shop/pickles-traditional-foods" className="hover:text-white transition-colors">
+                <Link href="/shop/pickles-traditional-foods" prefetch={false} className="hover:text-white transition-colors">
                   Pickles & Ferments
                 </Link>
               </li>
               <li>
-                <Link href="/shop/titoura-local-snacks" className="hover:text-white transition-colors">
+                <Link href="/shop/titoura-local-snacks" prefetch={false} className="hover:text-white transition-colors">
                   Titoura & Snacks
                 </Link>
               </li>
               <li>
-                <Link href="/shop/spices-seasonings" className="hover:text-white transition-colors">
+                <Link href="/shop/spices-seasonings" prefetch={false} className="hover:text-white transition-colors">
                   Mountain Spices & Timur
                 </Link>
               </li>
               <li>
-                <Link href="/shop/rice-grains-flours" className="hover:text-white transition-colors">
+                <Link href="/shop/rice-grains-flours" prefetch={false} className="hover:text-white transition-colors">
                   Organic Rice & Flours
                 </Link>
               </li>
               <li>
-                <Link href="/shop/beverages-squashes" className="hover:text-white transition-colors">
+                <Link href="/shop/beverages-squashes" prefetch={false} className="hover:text-white transition-colors">
                   Teas & Squashes
                 </Link>
               </li>
               <li>
-                <Link href="/shop/dairy-products" className="hover:text-white transition-colors">
+                <Link href="/shop/dairy-products" prefetch={false} className="hover:text-white transition-colors">
                   Traditional Yak Cheese
                 </Link>
               </li>
@@ -242,16 +238,16 @@ export function Footer({ settings: initialSettings }: FooterProps) {
         <div className="mt-12 pt-8 border-t border-emerald-900/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-200/60">
           <p>© {new Date().getFullYear()} {businessName}. All rights reserved. {address}.</p>
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <Link href="/privacy-policy" className="hover:text-white transition-colors">
+            <Link href="/privacy-policy" prefetch={false} className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-white transition-colors">
+            <Link href="/terms" prefetch={false} className="hover:text-white transition-colors">
               Terms &amp; Conditions
             </Link>
-            <Link href="/refund-policy" className="hover:text-white transition-colors">
+            <Link href="/refund-policy" prefetch={false} className="hover:text-white transition-colors">
               No Return &amp; Refund Policy
             </Link>
-            <Link href="/cookie-policy" className="hover:text-white transition-colors">
+            <Link href="/cookie-policy" prefetch={false} className="hover:text-white transition-colors">
               Cookie Policy
             </Link>
           </div>

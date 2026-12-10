@@ -34,15 +34,27 @@ export async function GET(
       return NextResponse.json({ error: 'Failed to load image' }, { status: 502 });
     }
 
-    const bytes = await res.arrayBuffer();
+    const headers: Record<string, string> = {
+      'Content-Type': res.headers.get('content-type') || 'image/jpeg',
+      'Cache-Control': 'public, max-age=86400, s-maxage=2592000, stale-while-revalidate=604800',
+      'X-Content-Type-Options': 'nosniff',
+    };
+    const contentLength = res.headers.get('content-length');
+    if (contentLength) {
+      headers['Content-Length'] = contentLength;
+    }
 
+    if (res.body) {
+      return new NextResponse(res.body, {
+        status: 200,
+        headers,
+      });
+    }
+
+    const bytes = await res.arrayBuffer();
     return new NextResponse(bytes, {
       status: 200,
-      headers: {
-        'Content-Type': res.headers.get('content-type') || 'image/jpeg',
-        'Cache-Control': 'public, max-age=86400, s-maxage=2592000, stale-while-revalidate=604800',
-        'X-Content-Type-Options': 'nosniff',
-      },
+      headers,
     });
   } catch (err: any) {
     console.error('Error serving Tigris image:', err);

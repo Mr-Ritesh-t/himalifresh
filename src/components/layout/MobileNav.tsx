@@ -31,6 +31,7 @@ export function MobileNav() {
             <Link
               key={item.label}
               href={item.href}
+              prefetch={false}
               className="flex flex-col items-center justify-center gap-0.5 min-w-[50px] py-1 transition-colors"
             >
               <div

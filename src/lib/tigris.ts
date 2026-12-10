@@ -27,14 +27,22 @@ export function getTigrisObjectUrl(key: string): string {
   return `${endpoint}/${bucket}/${cleanKey}`;
 }
 
+let cachedAwsClient: { key: string; client: AwsClient } | null = null;
+
 export function getTigrisAwsClient(): AwsClient {
   const { accessKeyId, secretAccessKey } = getTigrisConfig();
-  return new AwsClient({
+  const cacheKey = `${accessKeyId}:${secretAccessKey}`;
+  if (cachedAwsClient && cachedAwsClient.key === cacheKey) {
+    return cachedAwsClient.client;
+  }
+  const client = new AwsClient({
     accessKeyId,
     secretAccessKey,
     service: 's3',
     region: 'auto',
   });
+  cachedAwsClient = { key: cacheKey, client };
+  return client;
 }
 
 /**

@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { formatPrice } from '@/lib/utils';
+import { fetchSharedSettings } from '@/lib/settings-client';
 
 interface HeaderProps {
   settings?: {
@@ -53,14 +54,9 @@ export function Header({ settings: initialSettings }: HeaderProps) {
     if (initialSettings) {
       setSettings(initialSettings);
     } else {
-      fetch('/api/settings')
-        .then((res) => res.json())
-        .then((data) => {
-          if (data?.success && data?.settings) {
-            setSettings(data.settings);
-          }
-        })
-        .catch(() => {});
+      fetchSharedSettings().then((fetched) => {
+        if (fetched) setSettings(fetched);
+      });
     }
   }, [initialSettings]);
 
@@ -190,6 +186,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
             {/* Logo — Centered on mobile, Left on desktop */}
             <Link
               href="/"
+              prefetch={false}
               className="flex items-center gap-3 shrink-0 md:static absolute left-1/2 -translate-x-1/2 md:translate-x-0"
             >
               <div className="relative h-11 w-11 sm:h-14 sm:w-14 rounded-full overflow-hidden border-2 border-[#E9BE54] shadow-sm transition-transform hover:scale-105 bg-white">
@@ -219,6 +216,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
                   <Link
                     key={link.label}
                     href={link.href}
+                    prefetch={false}
                     className={`relative flex items-center gap-1.5 px-3 py-2 text-sm font-medium transition-colors rounded-sm ${
                       active
                         ? 'text-[#064B32]'
@@ -285,6 +283,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
                           <Link
                             key={prod.id}
                             href={`/product/${prod.slug}`}
+                            prefetch={false}
                             onClick={() => {
                               setShowDropdown(false);
                               setSearchQuery('');
@@ -329,6 +328,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
                       </div>
                       <Link
                         href={`/shop?q=${encodeURIComponent(searchQuery.trim())}`}
+                        prefetch={false}
                         onClick={() => setShowDropdown(false)}
                         className="block w-full py-2.5 px-4 text-center text-xs font-semibold text-[#064B32] hover:bg-emerald-50 transition-colors border-t border-gray-100 bg-gray-50/80"
                       >
@@ -353,6 +353,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
             <div className="flex items-center gap-1">
               <Link
                 href="/shop"
+                prefetch={false}
                 className="md:hidden p-2 text-gray-600 hover:text-[#064B32] rounded-full hover:bg-gray-100 transition-colors"
                 aria-label="Search"
               >
@@ -360,6 +361,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
               </Link>
               <Link
                 href="/account"
+                prefetch={false}
                 className="p-2 text-gray-600 hover:text-[#064B32] rounded-full hover:bg-gray-100 transition-colors"
                 title="My Account"
                 aria-label="My Account"
@@ -368,6 +370,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
               </Link>
               <Link
                 href="/cart"
+                prefetch={false}
                 className="relative p-2 text-gray-600 hover:text-[#064B32] rounded-full hover:bg-gray-100 transition-colors"
                 title="Cart"
               >
@@ -436,6 +439,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
                             <Link
                               key={prod.id}
                               href={`/product/${prod.slug}`}
+                              prefetch={false}
                               onClick={() => {
                                 setShowDropdown(false);
                                 setSearchQuery('');
@@ -468,6 +472,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
                         </div>
                         <Link
                           href={`/shop?q=${encodeURIComponent(searchQuery.trim())}`}
+                          prefetch={false}
                           onClick={() => {
                             setShowDropdown(false);
                             setMobileMenuOpen(false);
@@ -498,6 +503,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
                     <Link
                       key={link.label}
                       href={link.href}
+                      prefetch={false}
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-700 hover:bg-[#FAF8F0] hover:text-[#064B32] transition-colors"
                     >

@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { prisma } from '@/lib/prisma';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { MobileNav } from '@/components/layout/MobileNav';
@@ -10,7 +9,6 @@ import {
   Home,
   ShoppingBag,
   ArrowRight,
-  Search,
   MessageCircle,
   Sparkles,
 } from 'lucide-react';
@@ -20,35 +18,30 @@ export const metadata = {
   description: 'The page you are looking for cannot be found. Explore authentic Himalayan organic products, spices, mushrooms, and teas at Himali Fresh.',
 };
 
-export default async function NotFound() {
-  let settings = null;
-  let categories: { id: string; name: string; slug: string }[] = [];
+const STATIC_SETTINGS = {
+  businessName: 'Himali Fresh',
+  phone: '+91 74777 68499',
+  email: 'himalifresh@gmail.com',
+  announcement: 'Delivering Authentic Himalayan Products Across India',
+  whatsappNumber: '917477768499',
+  logoUrl: '/images/logo.jpg',
+  address: 'Dagapur, Siliguri, West Bengal, India',
+  mapUrl: 'https://maps.app.goo.gl/ecdT4JyhbpveKzhJ9',
+};
 
-  try {
-    const [fetchedSettings, fetchedCategories] = await Promise.all([
-      prisma.businessSettings.findUnique({
-        where: { id: 'default-settings' },
-      }),
-      prisma.category.findMany({
-        where: { isActive: true },
-        take: 4,
-        select: { id: true, name: true, slug: true },
-      }),
-    ]);
-    settings = fetchedSettings;
-    categories = fetchedCategories;
-  } catch (err) {
-    // Graceful offline fallback during build or downtime
-    if (process.env.DATABASE_URL) {
-      console.warn('[404 Page]: Could not fetch dynamic settings/categories', err);
-    }
-  }
+const POPULAR_CATEGORIES = [
+  { id: 'pickles', name: 'Pickles & Ferments', slug: 'pickles-traditional-foods' },
+  { id: 'snacks', name: 'Titoura & Snacks', slug: 'titoura-local-snacks' },
+  { id: 'spices', name: 'Spices & Timur', slug: 'spices-seasonings' },
+  { id: 'traditional', name: 'Traditional Foods', slug: 'himalayan-traditional-products' },
+];
 
-  const whatsappNumber = (settings?.whatsappNumber || '917477768499').replace(/[^\d]/g, '');
+export default function NotFound() {
+  const whatsappNumber = STATIC_SETTINGS.whatsappNumber;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF5EB]">
-      <Header settings={settings || undefined} />
+      <Header settings={STATIC_SETTINGS} />
 
       <main className="flex-1 flex flex-col justify-center items-center px-4 py-12 sm:py-20 relative overflow-hidden">
         {/* Subtle decorative mountain background */}
@@ -106,34 +99,32 @@ export default async function NotFound() {
           </div>
 
           {/* Popular Categories Shortcut Cards */}
-          {categories.length > 0 && (
-            <div className="bg-white/80 backdrop-blur-sm border border-[#E8DFC8] rounded-2xl p-5 sm:p-6 shadow-sm mb-8 text-left">
-              <div className="flex items-center gap-2 mb-4 text-[#064B32]">
-                <Sparkles className="h-4 w-4 text-[#E9BE54]" />
-                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-700">
-                  Popular Himalayan Categories
-                </h3>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {categories.map((cat) => (
-                  <Link
-                    key={cat.id}
-                    href={`/shop?category=${cat.slug}`}
-                    prefetch={false}
-                    className="group flex flex-col justify-between p-3 rounded-xl border border-[#E8DFC8]/60 bg-[#FAF5EB]/50 hover:bg-[#064B32] hover:border-[#064B32] transition-all duration-200"
-                  >
-                    <span className="text-xs font-semibold text-gray-800 group-hover:text-white transition-colors truncate">
-                      {cat.name}
-                    </span>
-                    <span className="text-[10px] text-gray-500 group-hover:text-[#E9BE54] flex items-center gap-1 mt-1 transition-colors">
-                      Shop Now <ArrowRight className="h-2.5 w-2.5" />
-                    </span>
-                  </Link>
-                ))}
-              </div>
+          <div className="bg-white/80 backdrop-blur-sm border border-[#E8DFC8] rounded-2xl p-5 sm:p-6 shadow-sm mb-8 text-left">
+            <div className="flex items-center gap-2 mb-4 text-[#064B32]">
+              <Sparkles className="h-4 w-4 text-[#E9BE54]" />
+              <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-700">
+                Popular Himalayan Categories
+              </h3>
             </div>
-          )}
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              {POPULAR_CATEGORIES.map((cat) => (
+                <Link
+                  key={cat.id}
+                  href={`/shop/${cat.slug}`}
+                  prefetch={false}
+                  className="group flex flex-col justify-between p-3 rounded-xl border border-[#E8DFC8]/60 bg-[#FAF5EB]/50 hover:bg-[#064B32] hover:border-[#064B32] transition-all duration-200"
+                >
+                  <span className="text-xs font-semibold text-gray-800 group-hover:text-white transition-colors truncate">
+                    {cat.name}
+                  </span>
+                  <span className="text-[10px] text-gray-500 group-hover:text-[#E9BE54] flex items-center gap-1 mt-1 transition-colors">
+                    Shop Now <ArrowRight className="h-2.5 w-2.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
 
           {/* Quick Help / WhatsApp Assistance */}
           <div className="inline-flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-gray-600 bg-white/60 border border-[#E8DFC8]/70 rounded-full px-5 py-2.5 shadow-xs">
@@ -151,7 +142,7 @@ export default async function NotFound() {
         </div>
       </main>
 
-      <Footer settings={settings || undefined} />
+      <Footer settings={STATIC_SETTINGS} />
       <MobileNav />
     </div>
   );
