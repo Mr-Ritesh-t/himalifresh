@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   }
 
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://himalifresh.com';
-  const title = `${product.name} | Authentic Himalayan Specialty`;
+  const title = product.name;
   const description =
     product.description ||
     `Order authentic ${product.name} from Himali Fresh. Handcrafted and harvested in Siliguri, Darjeeling & Eastern Himalayas. Direct nationwide delivery.`;
@@ -128,7 +128,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         ? 'https://schema.org/InStock'
         : 'https://schema.org/OutOfStock',
       url: `${appUrl}/product/${product.slug}`,
-      priceValidUntil: '2026-12-31',
+      priceValidUntil: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
       seller: {
         '@type': 'Organization',
         name: 'Himali Fresh',

@@ -11,37 +11,51 @@ import { Search, SlidersHorizontal, ArrowUpDown, ChevronRight, X } from 'lucide-
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: 'All Himalayan Products | Authentic Foods, Pickles & Organic Teas',
-  description:
-    'Browse our complete range of authentic Himalayan foods: traditional Dalle pickles, bamboo shoots, Titoura, Darjeeling green teas, Gundruk, Chhurpi, and mountain spices.',
-  alternates: {
-    canonical: '/shop',
-  },
-  openGraph: {
-    title: 'All Himalayan Products | Himali Fresh',
+export async function generateMetadata({ searchParams }: ShopPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const hasFilters = Boolean(
+    params.q?.trim() ||
+      params.category?.trim() ||
+      params.minPrice ||
+      params.maxPrice ||
+      params.available === 'true' ||
+      (params.sort && params.sort !== 'newest')
+  );
+  const canonicalPath = params.category?.trim() ? `/shop/${params.category.trim()}` : '/shop';
+
+  return {
+    title: 'All Himalayan Products',
     description:
-      'Handcrafted Himalayan pickles, orthodox teas, organic grains, and traditional spices delivered fresh across India.',
-    url: 'https://himalifresh.com/shop',
-    siteName: 'Himali Fresh',
-    type: 'website',
-    images: [
-      {
-        url: '/images/herobanner.png',
-        width: 1200,
-        height: 630,
-        alt: 'Himali Fresh Himalayan Catalogue',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'All Himalayan Products | Himali Fresh',
-    description:
-      'Authentic Himalayan foods, pickles, snacks, and mountain teas delivered across India.',
-    images: ['/images/herobanner.png'],
-  },
-};
+      'Browse our complete range of authentic Himalayan foods: traditional Dalle pickles, bamboo shoots, Titoura, Darjeeling green teas, Gundruk, Chhurpi, and mountain spices.',
+    alternates: {
+      canonical: canonicalPath,
+    },
+    ...(hasFilters ? { robots: { index: false, follow: true } } : {}),
+    openGraph: {
+      title: 'All Himalayan Products | Himali Fresh',
+      description:
+        'Handcrafted Himalayan pickles, orthodox teas, organic grains, and traditional spices delivered fresh across India.',
+      url: 'https://himalifresh.com/shop',
+      siteName: 'Himali Fresh',
+      type: 'website',
+      images: [
+        {
+          url: '/images/herobanner.png',
+          width: 1200,
+          height: 630,
+          alt: 'Himali Fresh Himalayan Catalogue',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'All Himalayan Products | Himali Fresh',
+      description:
+        'Authentic Himalayan foods, pickles, snacks, and mountain teas delivered across India.',
+      images: ['/images/herobanner.png'],
+    },
+  };
+}
 
 interface ShopPageProps {
   searchParams: Promise<{

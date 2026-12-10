@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   }
 
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://himalifresh.com';
-  const title = `${category.name} | Authentic Himalayan Specialty`;
+  const title = category.name;
   const description =
     category.description ||
     `Browse handcrafted ${category.name} from Himali Fresh. Pure Himalayan taste, traditional recipes, and organic ingredients delivered across India.`;
@@ -221,7 +221,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
                 return (
                   <Link
                     key={cat.id}
-                    href={`/shop?category=${cat.slug}`}
+                    href={`/shop/${cat.slug}`}
                     className={`rounded-full px-3.5 py-1.5 text-xs whitespace-nowrap transition-all ${
                       active
                         ? 'bg-[#064B32] text-white font-semibold shadow-sm ring-1 ring-[#064B32]'

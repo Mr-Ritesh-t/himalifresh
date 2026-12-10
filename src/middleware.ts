@@ -64,12 +64,14 @@ export async function middleware(request: NextRequest) {
     });
   }
 
-  // 2. Canonicalize www -> apex https://himalifresh.com and 301-redirect legacy indexed URLs in one hop
+  // 2. Canonicalize www & http -> apex https://himalifresh.com and 301-redirect legacy indexed URLs in one hop
   const host = (request.headers.get('host') || request.nextUrl.host || '').toLowerCase().split(':')[0];
+  const proto = (request.headers.get('x-forwarded-proto') || request.nextUrl.protocol.replace(':', '')).toLowerCase();
   const isWwwHost = host === 'www.himalifresh.com';
+  const isHttpApex = host === 'himalifresh.com' && proto === 'http';
   const legacyTarget = LEGACY_REDIRECTS[pathname.toLowerCase()];
 
-  if ((isWwwHost && !pathname.startsWith('/.well-known/')) || legacyTarget) {
+  if (((isWwwHost || isHttpApex) && !pathname.startsWith('/.well-known/')) || legacyTarget) {
     const targetOrigin =
       isWwwHost || host === 'himalifresh.com' ? 'https://himalifresh.com' : request.nextUrl.origin;
     const targetPath = legacyTarget || pathname;
