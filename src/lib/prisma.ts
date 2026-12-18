@@ -14,8 +14,10 @@ function createPrismaClient(): PrismaClient {
     ? new PrismaNeonHTTP(connectionString, {})
     : new PrismaPg({
         connectionString,
-        max: 3,
-        idleTimeoutMillis: 5000,
+        max: 5,
+        maxUses: 1,
+        idleTimeoutMillis: 1,
+        allowExitOnIdle: true,
         connectionTimeoutMillis: 10000,
         ssl:
           isBuildTime || connectionString.includes('localhost')
