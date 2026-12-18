@@ -15,6 +15,12 @@
   "observability": {
     "enabled": true
   },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "03d7cac439894cdd8dbb707f0fb68e05"
+    }
+  ],
   "vars": {
     "NEXT_PUBLIC_BUSINESS_PHONE": "+91 74777 68499",
     "NEXT_PUBLIC_WHATSAPP_NUMBER": "917477768499",
