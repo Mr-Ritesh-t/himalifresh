@@ -1,4 +1,5 @@
 import openNextWorker, { BucketCachePurge } from '../.open-next/worker.js';
+import { closeRequestPrisma } from './lib/prisma';
 
 export { BucketCachePurge };
 
@@ -82,7 +83,11 @@ const worker = {
     const edgeCache = cacheStorage?.default;
 
     if (!edgeCache) {
-      return openNextWorker.fetch(request, env, ctx);
+      try {
+        return await openNextWorker.fetch(request, env, ctx);
+      } finally {
+        ctx.waitUntil(closeRequestPrisma(ctx));
+      }
     }
 
     const url = new URL(request.url);
@@ -90,7 +95,11 @@ const worker = {
     const isImage = !isCatalog && shouldCacheImageRequest(request, url);
 
     if (!isCatalog && !isImage) {
-      return openNextWorker.fetch(request, env, ctx);
+      try {
+        return await openNextWorker.fetch(request, env, ctx);
+      } finally {
+        ctx.waitUntil(closeRequestPrisma(ctx));
+      }
     }
 
     const cacheKey = buildNormalizedCacheRequest(url, isCatalog);
@@ -104,7 +113,12 @@ const worker = {
       // Fall through to origin Worker on cache read error
     }
 
-    const response: Response = await openNextWorker.fetch(request, env, ctx);
+    let response: Response;
+    try {
+      response = await openNextWorker.fetch(request, env, ctx);
+    } finally {
+      ctx.waitUntil(closeRequestPrisma(ctx));
+    }
 
     if (response.status === 200) {
       try {
