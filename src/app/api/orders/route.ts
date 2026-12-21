@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { checkoutSchema } from '@/lib/validations';
-import { generateOrderNumber } from '@/lib/utils';
+import { generateOrderNumber, MINIMUM_ORDER_AMOUNT } from '@/lib/utils';
 import { buildWhatsAppOrderMessage, generateWhatsAppUrl } from '@/lib/whatsapp';
 import { getUserSession } from '@/lib/auth';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
@@ -112,6 +112,16 @@ export async function POST(request: NextRequest) {
     });
 
     calculatedTotal = Math.round(calculatedTotal * 100) / 100;
+
+    if (calculatedTotal < MINIMUM_ORDER_AMOUNT) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Minimum order amount is ₹${MINIMUM_ORDER_AMOUNT}. Please add ₹${Math.ceil(MINIMUM_ORDER_AMOUNT - calculatedTotal)} more to confirm your order.`,
+        },
+        { status: 400 }
+      );
+    }
 
     // 4. Generate unique order number
     const orderNumber = generateOrderNumber();

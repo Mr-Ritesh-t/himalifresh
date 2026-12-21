@@ -4,14 +4,18 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
-import { formatPrice } from '@/lib/utils';
-import { Trash2, ShoppingBag, ArrowRight, ChevronLeft, ShieldCheck, Truck } from 'lucide-react';
+import { formatPrice, MINIMUM_ORDER_AMOUNT } from '@/lib/utils';
+import { Trash2, ShoppingBag, ArrowRight, ChevronLeft, ShieldCheck, Truck, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { MobileNav } from '@/components/layout/MobileNav';
 
 export default function CartPage() {
   const { items, removeFromCart, updateQuantity, clearCart, totalCount, subtotal, isLoaded } = useCart();
+
+  const meetsMinimumOrder = subtotal >= MINIMUM_ORDER_AMOUNT;
+  const remainingForMinimum = Math.max(0, Math.ceil(MINIMUM_ORDER_AMOUNT - subtotal));
+  const minimumProgressPercent = Math.min(100, Math.round((subtotal / MINIMUM_ORDER_AMOUNT) * 100));
 
   if (!isLoaded) {
     return (
@@ -191,13 +195,47 @@ export default function CartPage() {
                   </div>
                 </div>
 
-                <Link
-                  href="/checkout"
-                  className="w-full flex items-center justify-center gap-2 rounded-2xl bg-himali-primary py-3.5 px-6 text-sm font-semibold text-white shadow-md hover:bg-himali-dark transition-all duration-200 hover:scale-[1.02]"
-                >
-                  <span>Proceed to Checkout</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                {/* Minimum Order Limit Banner */}
+                {meetsMinimumOrder ? (
+                  <div className="rounded-xl border border-emerald-200 bg-emerald-50/80 p-3 text-xs text-emerald-800 flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                    <span>Minimum order of {formatPrice(MINIMUM_ORDER_AMOUNT)} met! Ready to checkout.</span>
+                  </div>
+                ) : (
+                  <div className="rounded-xl border border-amber-200 bg-amber-50/90 p-3.5 text-xs text-amber-900 space-y-2">
+                    <div className="flex items-start gap-2">
+                      <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
+                      <p className="leading-relaxed">
+                        Minimum order value is <strong>{formatPrice(MINIMUM_ORDER_AMOUNT)}</strong>. Add{' '}
+                        <strong>{formatPrice(remainingForMinimum)}</strong> more to confirm your order.
+                      </p>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-amber-200/80 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-amber-500 transition-all duration-300"
+                        style={{ width: `${minimumProgressPercent}%` }}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {meetsMinimumOrder ? (
+                  <Link
+                    href="/checkout"
+                    className="w-full flex items-center justify-center gap-2 rounded-2xl bg-himali-primary py-3.5 px-6 text-sm font-semibold text-white shadow-md hover:bg-himali-dark transition-all duration-200 hover:scale-[1.02]"
+                  >
+                    <span>Proceed to Checkout</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                ) : (
+                  <Link
+                    href="/shop"
+                    className="w-full flex items-center justify-center gap-2 rounded-2xl bg-amber-600 py-3.5 px-6 text-sm font-semibold text-white shadow-md hover:bg-amber-700 transition-all duration-200"
+                  >
+                    <span>Add {formatPrice(remainingForMinimum)} More to Checkout</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
 
                 <div className="flex items-center justify-center gap-2 text-xs text-himali-muted pt-2">
                   <ShieldCheck className="h-4 w-4 text-himali-green" />

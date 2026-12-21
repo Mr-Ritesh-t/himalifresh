@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
-import { formatPrice } from '@/lib/utils';
+import { formatPrice, MINIMUM_ORDER_AMOUNT } from '@/lib/utils';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { MobileNav } from '@/components/layout/MobileNav';
@@ -16,6 +16,8 @@ import { trackClarityEvent } from '@/components/analytics/MicrosoftClarity';
 export default function CheckoutPage() {
   const router = useRouter();
   const { items, subtotal, clearCart, isLoaded } = useCart();
+  const meetsMinimumOrder = subtotal >= MINIMUM_ORDER_AMOUNT;
+  const remainingForMinimum = Math.max(0, Math.ceil(MINIMUM_ORDER_AMOUNT - subtotal));
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -145,6 +147,13 @@ export default function CheckoutPage() {
       return;
     }
 
+    if (subtotal < MINIMUM_ORDER_AMOUNT) {
+      const msg = `Minimum order amount is ₹${MINIMUM_ORDER_AMOUNT}. Please add ₹${remainingForMinimum} more to confirm your order.`;
+      setError(msg);
+      toast.error(msg);
+      return;
+    }
+
     if (
       !formData.customerName.trim() ||
       !formData.phone.trim() ||
@@ -182,6 +191,14 @@ export default function CheckoutPage() {
   };
 
   const handleConfirmAndPlaceOrder = async () => {
+    if (subtotal < MINIMUM_ORDER_AMOUNT) {
+      const msg = `Minimum order amount is ₹${MINIMUM_ORDER_AMOUNT}. Please add ₹${remainingForMinimum} more to confirm your order.`;
+      setError(msg);
+      toast.error(msg);
+      setShowConfirmModal(false);
+      return;
+    }
+
     setLoading(true);
     setError(null);
 
@@ -586,13 +603,35 @@ export default function CheckoutPage() {
                 </span>
               </label>
 
+              {!meetsMinimumOrder && (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 space-y-1.5">
+                  <div className="flex items-start gap-2">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
+                    <p className="leading-relaxed">
+                      Minimum order amount is <strong>{formatPrice(MINIMUM_ORDER_AMOUNT)}</strong>. Add{' '}
+                      <strong>{formatPrice(remainingForMinimum)}</strong> more to confirm your order.
+                    </p>
+                  </div>
+                  <Link
+                    href="/shop"
+                    className="inline-flex items-center gap-1 font-semibold text-amber-800 underline hover:text-amber-950"
+                  >
+                    Browse Products →
+                  </Link>
+                </div>
+              )}
+
               <button
                 type="submit"
-                disabled={loading}
-                className="w-full flex items-center justify-center gap-2 rounded-2xl bg-himali-green py-3.5 px-6 text-sm font-bold text-white shadow-md hover:bg-emerald-700 transition-all duration-200 disabled:opacity-60"
+                disabled={loading || !meetsMinimumOrder}
+                className="w-full flex items-center justify-center gap-2 rounded-2xl bg-himali-green py-3.5 px-6 text-sm font-bold text-white shadow-md hover:bg-emerald-700 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <CheckCircle2 className="h-4 w-4" />
-                <span>Review & Confirm Order</span>
+                <span>
+                  {meetsMinimumOrder
+                    ? 'Review & Confirm Order'
+                    : `Minimum Order ${formatPrice(MINIMUM_ORDER_AMOUNT)} Required`}
+                </span>
               </button>
 
               <div className="flex items-center justify-center gap-2 text-[11px] text-himali-muted text-center pt-1">

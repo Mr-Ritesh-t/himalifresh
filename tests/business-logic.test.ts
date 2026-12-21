@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { formatPrice, slugify, generateOrderNumber } from '@/lib/utils';
+import { formatPrice, slugify, generateOrderNumber, MINIMUM_ORDER_AMOUNT } from '@/lib/utils';
 import { buildWhatsAppOrderMessage, generateWhatsAppUrl, formatWhatsAppPhone } from '@/lib/whatsapp';
 import { checkoutSchema, productSchema, categorySchema, loginSchema } from '@/lib/validations';
 import { hashPassword, verifyPassword, createAdminToken, verifyAdminToken } from '@/lib/auth';
@@ -22,6 +22,10 @@ describe('1. Utility Functions & Price Formatting', () => {
     expect(num1).toMatch(/^HF-\d{8}-\d{4}$/);
     expect(num2).toMatch(/^HF-\d{8}-\d{4}$/);
     expect(num1).not.toBe(num2);
+  });
+
+  it('enforces a ₹499 minimum order amount', () => {
+    expect(MINIMUM_ORDER_AMOUNT).toBe(499);
   });
 });
 
