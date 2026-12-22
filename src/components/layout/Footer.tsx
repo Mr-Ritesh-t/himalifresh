@@ -33,12 +33,12 @@ export function Footer({ settings: initialSettings }: FooterProps) {
   }, [initialSettings]);
 
   const businessName = settings?.businessName || 'Himali Fresh';
-  const phone = settings?.phone || '+91 74777 68499';
+  const phone = settings?.phone || '+91 98320 78728';
   const email = settings?.email || 'himalifresh@gmail.com';
   const address = settings?.address || 'Dagapur, Siliguri, West Bengal, India';
   const mapUrl = settings?.mapUrl || 'https://maps.app.goo.gl/ecdT4JyhbpveKzhJ9';
   const logoUrl = settings?.logoUrl || '/images/logo.jpg';
-  const whatsapp = settings?.whatsappNumber || '917477768499';
+  const whatsapp = settings?.whatsappNumber || '919832078728';
 
   let parsedSocials: { instagram?: string; facebook?: string } = {};
   if (settings?.socialLinks) {
@@ -236,7 +236,7 @@ export function Footer({ settings: initialSettings }: FooterProps) {
 
         {/* Bottom bar */}
         <div className="mt-12 pt-8 border-t border-emerald-900/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-200/60">
-          <p>© {new Date().getFullYear()} {businessName}. All rights reserved. {address}.</p>
+          <p>Â© {new Date().getFullYear()} {businessName}. All rights reserved. {address}.</p>
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <Link href="/privacy-policy" prefetch={false} className="hover:text-white transition-colors">
               Privacy Policy

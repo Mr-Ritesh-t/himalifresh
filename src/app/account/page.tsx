@@ -220,7 +220,7 @@ export default function AccountPage() {
                     <span className="text-gray-600 truncate">{user.email}</span>
                     {user.phone && (
                       <span className="text-gray-400 flex items-center gap-1.5">
-                        <span className="hidden sm:inline text-gray-300">•</span>
+                        <span className="hidden sm:inline text-gray-300">â€¢</span>
                         <span className="text-gray-500 font-medium">{user.phone}</span>
                       </span>
                     )}
@@ -326,7 +326,7 @@ export default function AccountPage() {
                             className="py-2 first:pt-1 last:pb-0 flex items-center justify-between text-xs"
                           >
                             <span className="font-medium text-gray-800">
-                              {item.quantity} × {item.productNameSnapshot}
+                              {item.quantity} Ã— {item.productNameSnapshot}
                               {item.weightSnapshot && (
                                 <span className="text-gray-400 ml-1">({item.weightSnapshot})</span>
                               )}
@@ -344,7 +344,7 @@ export default function AccountPage() {
                           Need an update on this order?
                         </span>
                         <a
-                          href={`https://wa.me/917477768499?text=${encodeURIComponent(
+                          href={`https://wa.me/919832078728?text=${encodeURIComponent(
                             `Hi Himali Fresh, I would like an update regarding my Order #${ord.orderNumber}.`
                           )}`}
                           target="_blank"
@@ -406,7 +406,7 @@ export default function AccountPage() {
                       type="tel"
                       value={profileData.phone}
                       onChange={(e) => setProfileData({ ...profileData, phone: e.target.value })}
-                      placeholder="+91 74777 00000"
+                      placeholder="+91 98320 00000"
                       className="w-full rounded-xl border border-gray-200 bg-gray-50/70 py-2.5 px-3.5 text-sm text-gray-900 focus:border-[#064B32] focus:bg-white focus:outline-none"
                     />
                   </div>

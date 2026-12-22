@@ -49,7 +49,7 @@ export default async function HomePage() {
     'Traditional flavours, organic goodness and handcrafted products from the Himalayas.';
   const rawHeroImage = settings?.heroImageUrl || '/images/herobanner.webp';
   const heroImage = rawHeroImage === '/images/herobanner.png' ? '/images/herobanner.webp' : rawHeroImage;
-  const whatsappNumber = settings?.whatsappNumber || '917477768499';
+  const whatsappNumber = settings?.whatsappNumber || '919832078728';
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
@@ -57,11 +57,11 @@ export default async function HomePage() {
 
       <main className="flex-1">
 
-        {/*════════════════════════════════════════════
-            HERO BANNER — text left, image right
-           ════════════════════════════════════════════ */}
+        {/*â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+            HERO BANNER â€” text left, image right
+           â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section className="relative overflow-hidden bg-[#F8F0E4]" style={{ minHeight: '420px' }}>
-          {/* Full-bleed background — Himalayan landscape, natural with zero overlay lines */}
+          {/* Full-bleed background â€” Himalayan landscape, natural with zero overlay lines */}
           <div className="absolute inset-0 z-0">
             <Image
               src={heroImage}
@@ -71,7 +71,7 @@ export default async function HomePage() {
               unoptimized
               className="object-cover object-bottom"
             />
-            {/* Soft text-area contrast vignette — darkens behind text, but fades to 100% transparent well before the bottom torn-paper edge and jars */}
+            {/* Soft text-area contrast vignette â€” darkens behind text, but fades to 100% transparent well before the bottom torn-paper edge and jars */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
@@ -86,9 +86,9 @@ export default async function HomePage() {
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-24">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-center">
 
-              {/* ── LEFT: Text Content with sharp contrast ── */}
+              {/* â”€â”€ LEFT: Text Content with sharp contrast â”€â”€ */}
               <div className="text-white">
-                {/* Welcome label badge — crisp contrast against the mountain sky */}
+                {/* Welcome label badge â€” crisp contrast against the mountain sky */}
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#E9BE54]/60 bg-[#064B32] px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-[#E9BE54] mb-3 sm:mb-4 shadow-md">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-[#E9BE54]">
                     <path d="M3 20L9 8l4 6 3-4 5 10H3z" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" fill="none"/>
@@ -129,7 +129,7 @@ export default async function HomePage() {
                     className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#064B32] border border-white/30 px-4 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg transition-all hover:bg-[#073D2B] hover:scale-105"
                   >
                     <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                    <span>Shop Now →</span>
+                    <span>Shop Now â†’</span>
                   </Link>
                   <Link
                     href="/about"
@@ -141,20 +141,20 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              {/* ── RIGHT: Product imagery — hidden on mobile (bg image shows) ── */}
+              {/* â”€â”€ RIGHT: Product imagery â€” hidden on mobile (bg image shows) â”€â”€ */}
               <div className="hidden lg:block" />
             </div>
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
             TRUST BADGES
-        ════════════════════════════════════════════ */}
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <TrustBadges />
 
-        {/* ════════════════════════════════════════════
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
             SHOP BY CATEGORY
-        ════════════════════════════════════════════ */}
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section id="categories" className="py-10 sm:py-14 bg-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -192,9 +192,9 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
             FEATURED PRODUCTS
-        ════════════════════════════════════════════ */}
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section className="py-10 sm:py-14 bg-[#FAF5EB] border-t border-[#E8DFC8]/60">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -218,7 +218,7 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            {/* Product Grid — 3 cols mobile, 6 cols desktop */}
+            {/* Product Grid â€” 3 cols mobile, 6 cols desktop */}
             <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-6">
               {featuredProducts.map((prod) => (
                 <ProductCard key={prod.id} product={prod} />
@@ -227,9 +227,9 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
             BRAND STORY BANNER
-        ════════════════════════════════════════════ */}
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section className="relative overflow-hidden bg-[#064B32] py-14 sm:py-20 text-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
@@ -242,7 +242,7 @@ export default async function HomePage() {
                 </h2>
                 <p className="text-white/80 text-sm leading-relaxed mb-6">
                   {settings?.aboutStory ||
-                    `Nestled in ${settings?.address || 'Dagapur, Siliguri'}—the gateway to the Eastern Himalayas—${settings?.businessName || 'Himali Fresh'} was created to share the authentic flavours, untamed aroma, and rich culinary traditions of our mountain communities. From tongue-tingling Dalle Khursani pickles and wild Timur to stone-ground grains and organic Darjeeling flushes, we celebrate authentic mountain goodness.`}
+                    `Nestled in ${settings?.address || 'Dagapur, Siliguri'}â€”the gateway to the Eastern Himalayasâ€”${settings?.businessName || 'Himali Fresh'} was created to share the authentic flavours, untamed aroma, and rich culinary traditions of our mountain communities. From tongue-tingling Dalle Khursani pickles and wild Timur to stone-ground grains and organic Darjeeling flushes, we celebrate authentic mountain goodness.`}
                 </p>
                 <Link
                   href="/about"
@@ -263,9 +263,9 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
             WHATSAPP CTA
-        ════════════════════════════════════════════ */}
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section className="bg-[#073D2B] text-white py-12 sm:py-16">
           <div className="mx-auto max-w-4xl px-4 text-center">
             <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-3">

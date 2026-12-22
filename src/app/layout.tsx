@@ -104,7 +104,7 @@ const jsonLdGlobal = {
       image: 'https://himalifresh.com/images/herobanner.png',
       description:
         'Pure and authentic Himalayan food products, pickles, mountain teas, and organic foods sourced from Siliguri and Eastern Himalayas.',
-      telephone: '+91 74777 68499',
+      telephone: '+91 98320 78728',
       email: 'himalifresh@gmail.com',
       address: {
         '@type': 'PostalAddress',

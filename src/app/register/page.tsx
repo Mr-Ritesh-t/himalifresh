@@ -131,7 +131,7 @@ export default function RegisterPage() {
         return;
       }
 
-      toast.success('Email verified! Welcome to Himali Fresh family 🌿');
+      toast.success('Email verified! Welcome to Himali Fresh family ðŸŒ¿');
       router.push('/account');
       router.refresh();
     } catch (err) {
@@ -263,7 +263,7 @@ export default function RegisterPage() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    placeholder="+91 74777 00000"
+                    placeholder="+91 98320 00000"
                     className="w-full rounded-xl border border-gray-200 bg-gray-50/60 py-2.5 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-400 focus:border-[#064B32] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#064B32]"
                   />
                 </div>
@@ -281,7 +281,7 @@ export default function RegisterPage() {
                     required
                     value={formData.password}
                     onChange={handleChange}
-                    placeholder="••••••••"
+                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                     className="w-full rounded-xl border border-gray-200 bg-gray-50/60 py-2.5 pl-10 pr-10 text-sm text-gray-900 placeholder-gray-400 focus:border-[#064B32] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#064B32]"
                   />
                   <button
@@ -306,7 +306,7 @@ export default function RegisterPage() {
                     required
                     value={formData.confirmPassword}
                     onChange={handleChange}
-                    placeholder="••••••••"
+                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                     className="w-full rounded-xl border border-gray-200 bg-gray-50/60 py-2.5 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-400 focus:border-[#064B32] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#064B32]"
                   />
                 </div>
@@ -444,7 +444,7 @@ export default function RegisterPage() {
         {/* Back to store */}
         <div className="mt-6 text-center text-xs text-gray-500">
           <Link href="/" className="hover:text-[#064B32] transition-colors">
-            ← Return to Himali Fresh Store
+            â† Return to Himali Fresh Store
           </Link>
         </div>
       </div>

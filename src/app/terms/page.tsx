@@ -29,7 +29,7 @@ export default function TermsPage() {
                 Terms and Conditions
               </h1>
               <p className="text-xs text-gray-500 mt-2">
-                Last updated: {lastUpdated} • Himali Fresh (Siliguri, West Bengal)
+                Last updated: {lastUpdated} â€¢ Himali Fresh (Siliguri, West Bengal)
               </p>
             </div>
 
@@ -94,14 +94,14 @@ export default function TermsPage() {
                   5. Shipping, Transit &amp; Delivery Timelines
                 </h2>
                 <p>
-                  Orders are dispatched from our central hub in <strong>Dagapur, Siliguri, West Bengal (PIN 734010)</strong> via dependable domestic express couriers (e.g., Delhivery, BlueDart, India Post). Standard delivery typically takes 2–4 business days within North Bengal and 4–7 business days across other states in India.
+                  Orders are dispatched from our central hub in <strong>Dagapur, Siliguri, West Bengal (PIN 734010)</strong> via dependable domestic express couriers (e.g., Delhivery, BlueDart, India Post). Standard delivery typically takes 2â€“4 business days within North Bengal and 4â€“7 business days across other states in India.
                 </p>
               </section>
 
-              {/* 6. All Sales Final — No Return, Replacement, or Refund */}
+              {/* 6. All Sales Final â€” No Return, Replacement, or Refund */}
               <section className="space-y-2 rounded-2xl bg-red-50/70 p-5 border border-red-200">
                 <h2 className="font-serif text-lg font-bold text-red-950">
-                  6. All Sales Final — Strict No Return, No Replacement &amp; No Refund Policy
+                  6. All Sales Final â€” Strict No Return, No Replacement &amp; No Refund Policy
                 </h2>
                 <p className="text-red-950 font-medium">
                   Due to the consumable, perishable, and artisanal nature of food products, Himali Fresh operates on a strict <strong>NO RETURN, NO REPLACEMENT, AND NO REFUND</strong> policy. All sales are final once an order has been dispatched.
@@ -141,20 +141,20 @@ export default function TermsPage() {
                 <div className="p-4 rounded-xl border border-gray-100 bg-gray-50 text-xs space-y-1">
                   <p><strong>Business Name:</strong> Himali Fresh</p>
                   <p><strong>Physical Address:</strong> Dagapur, Siliguri, West Bengal, India - 734010</p>
-                  <p><strong>Customer Care Phone:</strong> <a href="tel:+917477768499" className="text-[#064B32] font-semibold">+91 74777 68499</a></p>
+                  <p><strong>Customer Care Phone:</strong> <a href="tel:+919832078728" className="text-[#064B32] font-semibold">+91 98320 78728</a></p>
                   <p><strong>Customer Care Email:</strong> <a href="mailto:himalifresh@gmail.com" className="text-[#064B32] font-semibold underline">himalifresh@gmail.com</a></p>
                 </div>
               </section>
             </div>
 
             <div className="pt-6 border-t border-[#E8DFC8] flex flex-wrap items-center justify-between gap-4 text-xs text-gray-500">
-              <span>Himali Fresh • The Spirit of Himalayas</span>
+              <span>Himali Fresh â€¢ The Spirit of Himalayas</span>
               <div className="flex items-center gap-4">
                 <Link href="/privacy-policy" className="text-[#064B32] font-semibold hover:underline">
-                  Privacy Policy →
+                  Privacy Policy â†’
                 </Link>
                 <Link href="/refund-policy" className="text-[#064B32] font-semibold hover:underline">
-                  Refund Policy →
+                  Refund Policy â†’
                 </Link>
               </div>
             </div>

@@ -60,11 +60,11 @@ export function Header({ settings: initialSettings }: HeaderProps) {
     }
   }, [initialSettings]);
 
-  const phone = settings?.phone || '+91 74777 68499';
+  const phone = settings?.phone || '+91 98320 78728';
   const email = settings?.email || 'himalifresh@gmail.com';
   const announcement = settings?.announcement || 'Delivering Authentic Himalayan Products from Siliguri';
   const logoUrl = settings?.logoUrl || '/images/logo.jpg';
-  const whatsappNumber = (settings?.whatsappNumber || '917477768499').replace(/[^\d]/g, '');
+  const whatsappNumber = (settings?.whatsappNumber || '919832078728').replace(/[^\d]/g, '');
 
   // Live search debounce
   useEffect(() => {
@@ -137,7 +137,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-50 w-full transition-all">
-      {/* ── Announcement Bar (hidden on mobile, matches reference mockup) ── */}
+      {/* â”€â”€ Announcement Bar (hidden on mobile, matches reference mockup) â”€â”€ */}
       <div className="hidden sm:block bg-[#064B32]/95 backdrop-blur-md text-white text-xs py-2 px-4 border-b border-[#043322]">
         <div className="mx-auto max-w-7xl flex items-center justify-between gap-2">
           <div className="flex items-center gap-4 text-white/90">
@@ -164,7 +164,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
         </div>
       </div>
 
-      {/* ── Main Navbar with Frosted Blur Merging Effect ── */}
+      {/* â”€â”€ Main Navbar with Frosted Blur Merging Effect â”€â”€ */}
       <div className="bg-white/80 backdrop-blur-md backdrop-saturate-150 border-b border-gray-200/50 shadow-[0_4px_24px_-2px_rgba(0,0,0,0.06)] relative transition-all">
         {/* Subtle ambient gold hairline at bottom edge */}
         <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-[#E9BE54]/30 to-transparent pointer-events-none" />
@@ -183,7 +183,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
 
-            {/* Logo — Centered on mobile, Left on desktop */}
+            {/* Logo â€” Centered on mobile, Left on desktop */}
             <Link
               href="/"
               prefetch={false}
@@ -305,7 +305,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
                               </div>
                               <div className="flex items-center gap-1.5 mt-0.5 text-[11px] text-gray-500">
                                 {prod.category && <span>{prod.category.name}</span>}
-                                {prod.category && <span>•</span>}
+                                {prod.category && <span>â€¢</span>}
                                 <span>{prod.weight}</span>
                               </div>
                             </div>
@@ -332,7 +332,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
                         onClick={() => setShowDropdown(false)}
                         className="block w-full py-2.5 px-4 text-center text-xs font-semibold text-[#064B32] hover:bg-emerald-50 transition-colors border-t border-gray-100 bg-gray-50/80"
                       >
-                        View all {totalSearchMatches} results for &ldquo;{searchQuery}&rdquo; →
+                        View all {totalSearchMatches} results for &ldquo;{searchQuery}&rdquo; â†’
                       </Link>
                     </div>
                   ) : (
@@ -384,7 +384,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
         </div>
       </div>
 
-      {/* ── Mobile Slide-down Drawer ── */}
+      {/* â”€â”€ Mobile Slide-down Drawer â”€â”€ */}
       {mobileMenuOpen && (
         <div
           className="md:hidden fixed inset-0 top-14 sm:top-[104px] z-[60] bg-black/50 backdrop-blur-sm animate-fade-in"
@@ -479,7 +479,7 @@ export function Header({ settings: initialSettings }: HeaderProps) {
                           }}
                           className="block w-full py-2 px-3 text-center text-xs font-semibold text-[#064B32] hover:bg-emerald-50 transition-colors border-t border-gray-100 bg-gray-50"
                         >
-                          View all {totalSearchMatches} results →
+                          View all {totalSearchMatches} results â†’
                         </Link>
                       </div>
                     ) : (

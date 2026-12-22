@@ -25,13 +25,13 @@ export default function RefundPolicyPage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-300 px-3 py-1 text-xs font-semibold text-amber-900 mb-3">
                 <Ban className="h-3.5 w-3.5 text-amber-700" />
-                <span>All Sales Final • Consumable Food Products</span>
+                <span>All Sales Final â€¢ Consumable Food Products</span>
               </div>
               <h1 className="font-serif text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">
                 No Return &amp; No Refund Policy
               </h1>
               <p className="text-xs text-gray-500 mt-2">
-                Last updated: {lastUpdated} • Himali Fresh (Siliguri, West Bengal, India)
+                Last updated: {lastUpdated} â€¢ Himali Fresh (Siliguri, West Bengal, India)
               </p>
             </div>
 
@@ -100,7 +100,7 @@ export default function RefundPolicyPage() {
                   You may only cancel your order if the package has <strong>not yet been dispatched</strong> from our Siliguri hub.
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 text-gray-600">
-                  <li>To request pre-dispatch cancellation, message us immediately on WhatsApp at <strong>+91 74777 68499</strong> with your Order Number.</li>
+                  <li>To request pre-dispatch cancellation, message us immediately on WhatsApp at <strong>+91 98320 78728</strong> with your Order Number.</li>
                   <li>Once an order has been packed, handed over to courier personnel, or assigned a tracking AWB number, it <strong>cannot</strong> be cancelled, recalled, or refunded.</li>
                 </ul>
               </section>
@@ -115,13 +115,13 @@ export default function RefundPolicyPage() {
                 </p>
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <a
-                    href="https://wa.me/917477768499?text=Hi%20Himali%20Fresh%2C%20I%20have%20a%20question%20before%20placing%20my%20order."
+                    href="https://wa.me/919832078728?text=Hi%20Himali%20Fresh%2C%20I%20have%20a%20question%20before%20placing%20my%20order."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-[#064B32] px-4 py-2 text-xs font-semibold text-white hover:bg-[#073D2B] transition-colors"
                   >
                     <MessageSquare className="h-3.5 w-3.5" />
-                    WhatsApp Pre-Order Assistance (+91 74777 68499)
+                    WhatsApp Pre-Order Assistance (+91 98320 78728)
                   </a>
                   <a
                     href="mailto:himalifresh@gmail.com"
@@ -135,13 +135,13 @@ export default function RefundPolicyPage() {
 
             {/* Bottom Links */}
             <div className="pt-6 border-t border-[#E8DFC8] flex flex-wrap items-center justify-between gap-4 text-xs text-gray-500">
-              <span>Himali Fresh • Dagapur, Siliguri, West Bengal</span>
+              <span>Himali Fresh â€¢ Dagapur, Siliguri, West Bengal</span>
               <div className="flex items-center gap-4">
                 <Link href="/terms" className="text-[#064B32] font-semibold hover:underline">
-                  Terms &amp; Conditions →
+                  Terms &amp; Conditions â†’
                 </Link>
                 <Link href="/privacy-policy" className="text-[#064B32] font-semibold hover:underline">
-                  Privacy Policy →
+                  Privacy Policy â†’
                 </Link>
               </div>
             </div>

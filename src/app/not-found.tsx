@@ -20,10 +20,10 @@ export const metadata = {
 
 const STATIC_SETTINGS = {
   businessName: 'Himali Fresh',
-  phone: '+91 74777 68499',
+  phone: '+91 98320 78728',
   email: 'himalifresh@gmail.com',
   announcement: 'Delivering Authentic Himalayan Products Across India',
-  whatsappNumber: '917477768499',
+  whatsappNumber: '919832078728',
   logoUrl: '/images/logo.jpg',
   address: 'Dagapur, Siliguri, West Bengal, India',
   mapUrl: 'https://maps.app.goo.gl/ecdT4JyhbpveKzhJ9',

@@ -31,7 +31,7 @@ export default function PrivacyPolicyPage() {
                 Privacy Policy
               </h1>
               <p className="text-xs text-gray-500 mt-2">
-                Effective Date: {lastUpdated} • Himali Fresh (Siliguri, West Bengal, India)
+                Effective Date: {lastUpdated} â€¢ Himali Fresh (Siliguri, West Bengal, India)
               </p>
             </div>
 
@@ -186,8 +186,8 @@ export default function PrivacyPolicyPage() {
                     To exercise your right to deletion:
                   </p>
                   <p className="text-xs text-amber-800 mt-1">
-                    • <strong>Registered Customers:</strong> Log in to your <Link href="/account" className="underline font-semibold text-[#064B32]">Account Dashboard</Link> and click &ldquo;Request Account Deletion&rdquo; under the Profile tab.<br />
-                    • <strong>Guest Orders:</strong> Email our Grievance Officer at <a href="mailto:himalifresh@gmail.com?subject=Personal%20Data%20Deletion%20Request" className="underline font-semibold text-[#064B32]">himalifresh@gmail.com</a> with the subject <em>&ldquo;Personal Data Deletion Request&rdquo;</em> quoting your phone number or order number. Requests are processed within 72 hours.
+                    â€¢ <strong>Registered Customers:</strong> Log in to your <Link href="/account" className="underline font-semibold text-[#064B32]">Account Dashboard</Link> and click &ldquo;Request Account Deletion&rdquo; under the Profile tab.<br />
+                    â€¢ <strong>Guest Orders:</strong> Email our Grievance Officer at <a href="mailto:himalifresh@gmail.com?subject=Personal%20Data%20Deletion%20Request" className="underline font-semibold text-[#064B32]">himalifresh@gmail.com</a> with the subject <em>&ldquo;Personal Data Deletion Request&rdquo;</em> quoting your phone number or order number. Requests are processed within 72 hours.
                   </p>
                 </div>
               </section>
@@ -205,7 +205,7 @@ export default function PrivacyPolicyPage() {
                   <p><strong>Designation:</strong> Data Grievance Officer, Himali Fresh</p>
                   <p><strong>Address:</strong> Dagapur, Siliguri, West Bengal, India - 734010</p>
                   <p><strong>Email:</strong> <a href="mailto:himalifresh@gmail.com" className="text-[#064B32] underline font-semibold">himalifresh@gmail.com</a></p>
-                  <p><strong>Phone / WhatsApp:</strong> <a href="tel:+917477768499" className="text-[#064B32] font-semibold">+91 74777 68499</a></p>
+                  <p><strong>Phone / WhatsApp:</strong> <a href="tel:+919832078728" className="text-[#064B32] font-semibold">+91 98320 78728</a></p>
                   <p><strong>Response Time:</strong> Within 48 to 72 business hours</p>
                 </div>
               </section>
@@ -213,13 +213,13 @@ export default function PrivacyPolicyPage() {
 
             {/* Bottom Navigation */}
             <div className="pt-6 border-t border-[#E8DFC8] flex flex-wrap items-center justify-between gap-4 text-xs text-gray-500">
-              <span>Himali Fresh • Dagapur, Siliguri, West Bengal</span>
+              <span>Himali Fresh â€¢ Dagapur, Siliguri, West Bengal</span>
               <div className="flex items-center gap-4">
                 <Link href="/terms" className="text-[#064B32] font-semibold hover:underline">
-                  Terms &amp; Conditions →
+                  Terms &amp; Conditions â†’
                 </Link>
                 <Link href="/refund-policy" className="text-[#064B32] font-semibold hover:underline">
-                  No Return &amp; Refund Policy →
+                  No Return &amp; Refund Policy â†’
                 </Link>
               </div>
             </div>

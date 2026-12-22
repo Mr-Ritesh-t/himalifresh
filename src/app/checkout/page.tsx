@@ -148,7 +148,7 @@ export default function CheckoutPage() {
     }
 
     if (subtotal < MINIMUM_ORDER_AMOUNT) {
-      const msg = `Minimum order amount is ₹${MINIMUM_ORDER_AMOUNT}. Please add ₹${remainingForMinimum} more to confirm your order.`;
+      const msg = `Minimum order amount is â‚¹${MINIMUM_ORDER_AMOUNT}. Please add â‚¹${remainingForMinimum} more to confirm your order.`;
       setError(msg);
       toast.error(msg);
       return;
@@ -192,7 +192,7 @@ export default function CheckoutPage() {
 
   const handleConfirmAndPlaceOrder = async () => {
     if (subtotal < MINIMUM_ORDER_AMOUNT) {
-      const msg = `Minimum order amount is ₹${MINIMUM_ORDER_AMOUNT}. Please add ₹${remainingForMinimum} more to confirm your order.`;
+      const msg = `Minimum order amount is â‚¹${MINIMUM_ORDER_AMOUNT}. Please add â‚¹${remainingForMinimum} more to confirm your order.`;
       setError(msg);
       toast.error(msg);
       setShowConfirmModal(false);
@@ -349,7 +349,7 @@ export default function CheckoutPage() {
                       href="/login"
                       className="text-xs font-semibold text-[#064B32] hover:underline"
                     >
-                      Already have an account? Sign in →
+                      Already have an account? Sign in â†’
                     </Link>
                   )}
                 </div>
@@ -380,7 +380,7 @@ export default function CheckoutPage() {
                       required
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="e.g. 7477768499"
+                      placeholder="e.g. 9832078728"
                       className="w-full rounded-xl border border-himali-border p-3 text-sm focus:border-himali-primary focus:outline-none"
                     />
                   </div>
@@ -547,7 +547,7 @@ export default function CheckoutPage() {
                       <div className="min-w-0 flex-1">
                         <p className="font-semibold text-himali-dark truncate">{item.name}</p>
                         <p className="text-himali-muted">
-                          {item.weight} × {item.quantity}
+                          {item.weight} Ã— {item.quantity}
                         </p>
                       </div>
                     </div>
@@ -616,7 +616,7 @@ export default function CheckoutPage() {
                     href="/shop"
                     className="inline-flex items-center gap-1 font-semibold text-amber-800 underline hover:text-amber-950"
                   >
-                    Browse Products →
+                    Browse Products â†’
                   </Link>
                 </div>
               )}
@@ -641,7 +641,7 @@ export default function CheckoutPage() {
             </div>
           </form>
 
-          {/* ── Order Confirmation Modal ── */}
+          {/* â”€â”€ Order Confirmation Modal â”€â”€ */}
           {showConfirmModal && (
             <div
               className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200"

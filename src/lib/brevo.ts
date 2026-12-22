@@ -104,7 +104,7 @@ export async function sendBrevoEmail({
  */
 function getEmailLayout(title: string, bodyHtml: string): string {
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://himalifresh.com';
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '917477768499';
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919832078728';
 
   return `
 <!DOCTYPE html>
@@ -138,18 +138,18 @@ function getEmailLayout(title: string, bodyHtml: string): string {
 <body>
   <div class="container">
     <div class="header">
-      <div class="logo-text">🌿 Himali Fresh</div>
+      <div class="logo-text">ðŸŒ¿ Himali Fresh</div>
       <div class="tagline">The Spirit of Himalayas</div>
     </div>
     <div class="content">
       ${bodyHtml}
     </div>
     <div class="footer">
-      <p style="margin: 0 0 8px 0;"><strong>Himali Fresh</strong> • Siliguri, West Bengal, India</p>
+      <p style="margin: 0 0 8px 0;"><strong>Himali Fresh</strong> â€¢ Siliguri, West Bengal, India</p>
       <p style="margin: 0 0 10px 0;">Pure and authentic Himalayan food products, pickles, mountain teas, and spices.</p>
       <p style="margin: 0 0 12px 0;">
-        <a href="https://wa.me/${whatsappNumber}" style="color: #064B32; text-decoration: underline; margin-right: 8px;">WhatsApp Support</a> • 
-        <a href="${appUrl}" style="color: #064B32; text-decoration: underline; margin-right: 8px; margin-left: 8px;">Visit Website</a> •
+        <a href="https://wa.me/${whatsappNumber}" style="color: #064B32; text-decoration: underline; margin-right: 8px;">WhatsApp Support</a> â€¢ 
+        <a href="${appUrl}" style="color: #064B32; text-decoration: underline; margin-right: 8px; margin-left: 8px;">Visit Website</a> â€¢
         <a href="${appUrl}/privacy-policy" style="color: #064B32; text-decoration: underline; margin-left: 8px;">Privacy Policy</a>
       </p>
       <p style="margin: 12px 0 0 0; font-size: 11px; color: #94A3B8; line-height: 1.4;">
@@ -183,7 +183,7 @@ export async function sendOrderConfirmationEmail(params: {
   }>;
 }) {
   const { orderNumber, customerName, customerEmail, phone, address, city, pincode, totalAmount, items } = params;
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '917477768499';
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919832078728';
 
   const rows = items
     .map(
@@ -240,7 +240,7 @@ export async function sendOrderConfirmationEmail(params: {
 
     <div style="text-align: center; margin-top: 24px;">
       <a href="https://wa.me/${whatsappNumber}?text=Hi%20Himali%20Fresh,%20I%20have%20an%20enquiry%20regarding%20my%20Order%20${orderNumber}" class="btn">
-        💬 Chat with us on WhatsApp
+        ðŸ’¬ Chat with us on WhatsApp
       </a>
     </div>
   `;
@@ -290,7 +290,7 @@ export async function sendAdminNewOrderAlert(params: {
     .join('');
 
   const bodyHtml = `
-    <h2 style="color: #064B32; margin-top: 0;">🛒 New Order Enquiry Received!</h2>
+    <h2 style="color: #064B32; margin-top: 0;">ðŸ›’ New Order Enquiry Received!</h2>
     <p style="font-size: 15px; color: #334155;">
       A customer just placed a new order enquiry on the Himali Fresh store.
     </p>
@@ -320,7 +320,7 @@ export async function sendAdminNewOrderAlert(params: {
 
     <div style="text-align: center; margin-top: 24px;">
       <a href="${appUrl}/admin/orders" class="btn">
-        📋 View in Admin Portal
+        ðŸ“‹ View in Admin Portal
       </a>
     </div>
   `;
@@ -351,12 +351,12 @@ export async function sendOrderStatusUpdateEmail(params: {
   switch (newStatus.toUpperCase()) {
     case 'CONFIRMED':
       badgeClass = 'badge-confirmed';
-      statusHeadline = 'Your Order is Confirmed! 🎉';
+      statusHeadline = 'Your Order is Confirmed! ðŸŽ‰';
       statusMessage = 'Great news! Your fresh Himalayan produce order has been confirmed and is being packaged for dispatch.';
       break;
     case 'COMPLETED':
       badgeClass = 'badge-completed';
-      statusHeadline = 'Order Dispatched / Completed 📦';
+      statusHeadline = 'Order Dispatched / Completed ðŸ“¦';
       statusMessage = 'Your order has been dispatched from Siliguri. Thank you for choosing Himali Fresh!';
       break;
     case 'CANCELLED':
@@ -418,7 +418,7 @@ export async function sendContactFormEmails(params: {
 
   // Email to Admin
   const adminHtml = `
-    <h2 style="color: #064B32; margin-top: 0;">📬 New Contact Message Received</h2>
+    <h2 style="color: #064B32; margin-top: 0;">ðŸ“¬ New Contact Message Received</h2>
     <div class="info-box">
       <div><strong>From:</strong> ${safeName} &lt;${safeEmail}&gt;</div>
       ${phone ? `<div><strong>Phone:</strong> ${safePhone}</div>` : ''}
@@ -446,7 +446,7 @@ export async function sendContactFormEmails(params: {
       <span style="color: #475569; font-style: italic;">"${safeMessage}"</span>
     </div>
     <p style="font-size: 14px; color: #64748B;">
-      For urgent assistance, you can also reach us directly on WhatsApp at <strong>+91 74777 68499</strong>.
+      For urgent assistance, you can also reach us directly on WhatsApp at <strong>+91 98320 78728</strong>.
     </p>
   `;
 
@@ -473,7 +473,7 @@ export async function sendWelcomeEmail(params: { name: string; email: string }) 
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://himalifresh.com';
 
   const bodyHtml = `
-    <h2 style="color: #064B32; margin-top: 0;">Welcome to the Himali Fresh Family! 🌿</h2>
+    <h2 style="color: #064B32; margin-top: 0;">Welcome to the Himali Fresh Family! ðŸŒ¿</h2>
     <p style="font-size: 15px; color: #334155; line-height: 1.6;">
       Namaste ${name},<br><br>
       Thank you for creating an account with <strong>Himali Fresh</strong>. We are thrilled to bring the pure, authentic flavours and artisanal goodness of the Himalayas right to your doorstep.
@@ -491,7 +491,7 @@ export async function sendWelcomeEmail(params: { name: string; email: string }) 
 
   return sendBrevoEmail({
     to: [{ email, name }],
-    subject: `Welcome to Himali Fresh, ${name}! 🌿`,
+    subject: `Welcome to Himali Fresh, ${name}! ðŸŒ¿`,
     htmlContent: getEmailLayout(`Welcome to Himali Fresh`, bodyHtml),
   });
 }
@@ -547,7 +547,7 @@ export async function sendOtpEmail(params: {
     </div>
 
     <p style="font-size: 13px; color: #64748B;">
-      If you need any help, contact our Siliguri team via WhatsApp at +91 74777 68499.
+      If you need any help, contact our Siliguri team via WhatsApp at +91 98320 78728.
     </p>
   `;
 

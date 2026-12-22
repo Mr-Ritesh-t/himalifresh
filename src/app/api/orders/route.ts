@@ -117,7 +117,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: `Minimum order amount is ₹${MINIMUM_ORDER_AMOUNT}. Please add ₹${Math.ceil(MINIMUM_ORDER_AMOUNT - calculatedTotal)} more to confirm your order.`,
+          error: `Minimum order amount is â‚¹${MINIMUM_ORDER_AMOUNT}. Please add â‚¹${Math.ceil(MINIMUM_ORDER_AMOUNT - calculatedTotal)} more to confirm your order.`,
         },
         { status: 400 }
       );
@@ -177,7 +177,7 @@ export async function POST(request: NextRequest) {
     const settings = await prisma.businessSettings.findUnique({
       where: { id: 'default-settings' },
     });
-    const businessWhatsApp = settings?.whatsappNumber || '917477768499';
+    const businessWhatsApp = settings?.whatsappNumber || '919832078728';
 
     // 7. Trigger Brevo Transactional Email Notifications (awaited so Cloudflare Workers completes dispatch)
     const customerEmail = email || userSession?.email || null;

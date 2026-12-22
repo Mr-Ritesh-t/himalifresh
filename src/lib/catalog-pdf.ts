@@ -119,8 +119,8 @@ export async function downloadProductCatalogPdf(options: {
 
   const businessName = settings?.businessName || 'Himali Fresh';
   const tagline = settings?.tagline || 'The Spirit of Himalayas';
-  const phone = settings?.phone || '+91 74777 68499';
-  const whatsapp = (settings?.whatsappNumber || '917477768499').replace(/[^\d]/g, '');
+  const phone = settings?.phone || '+91 98320 78728';
+  const whatsapp = (settings?.whatsappNumber || '919832078728').replace(/[^\d]/g, '');
   const email = settings?.email || 'himalifresh@gmail.com';
   const address = settings?.address || 'Dagapur, Siliguri, West Bengal, India';
   const logoUrl = settings?.logoUrl || '/images/logo.jpg';
@@ -214,7 +214,7 @@ export async function downloadProductCatalogPdf(options: {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.text(
-    filterLabel ? `Product Catalog — ${filterLabel}` : 'Official Product Catalog',
+    filterLabel ? `Product Catalog â€” ${filterLabel}` : 'Official Product Catalog',
     margin + 4,
     50
   );
@@ -223,7 +223,7 @@ export async function downloadProductCatalogPdf(options: {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
   doc.text(
-    `${activeProducts.length} Products across ${sortedCategories.length} Categories  •  Updated: ${generatedDate}`,
+    `${activeProducts.length} Products across ${sortedCategories.length} Categories  â€¢  Updated: ${generatedDate}`,
     margin + 4,
     55
   );
@@ -360,7 +360,7 @@ export async function downloadProductCatalogPdf(options: {
     doc.setFontSize(8);
     doc.setTextColor(100, 116, 139);
     doc.text(
-      `${businessName}  •  ${phone}  •  Zero upfront payment — WhatsApp order confirmation`,
+      `${businessName}  â€¢  ${phone}  â€¢  Zero upfront payment â€” WhatsApp order confirmation`,
       margin,
       pageHeight - 8
     );
