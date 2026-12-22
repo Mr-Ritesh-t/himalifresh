@@ -4,6 +4,7 @@ import { Inter, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/components/Providers';
 import { CookieConsent } from '@/components/ui/CookieConsent';
+import { AdminQuickBar } from '@/components/layout/AdminQuickBar';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -175,6 +176,7 @@ export default function RootLayout({
           <div id="main-content">{children}</div>
         </Providers>
         <CookieConsent />
+        <AdminQuickBar />
       </body>
     </html>
   );

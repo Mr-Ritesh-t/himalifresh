@@ -77,6 +77,17 @@ export async function POST(request: NextRequest) {
       maxAge: 60 * 60 * 24 * 7, // 7 days
     });
 
+    // Non-sensitive indicator cookie so public pages know to verify admin quick-bar
+    response.cookies.set({
+      name: 'himali_admin_active',
+      value: '1',
+      httpOnly: false,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 60 * 60 * 24 * 7,
+    });
+
     return response;
   } catch (error: any) {
     console.error('Login error:', error);

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
@@ -22,6 +22,12 @@ export function AdminSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (pathname !== '/admin/login') {
+      document.cookie = 'himali_admin_active=1; path=/; max-age=604800; SameSite=Lax';
+    }
+  }, [pathname]);
 
   if (pathname === '/admin/login') {
     return null;
@@ -127,7 +133,7 @@ export function AdminSidebar() {
         <div className="pt-4 border-t border-emerald-900/60 space-y-2">
           <Link
             href="/"
-            target="_blank"
+            onClick={() => setMobileOpen(false)}
             className="flex items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium text-emerald-100/70 hover:bg-emerald-900/40 hover:text-white transition-colors"
           >
             <ExternalLink className="h-4 w-4 text-himali-gold" />
