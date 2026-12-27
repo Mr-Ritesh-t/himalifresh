@@ -81,7 +81,7 @@ export default function CartPage() {
                         <div className="flex items-center gap-3.5">
                           <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-himali-border bg-himali-cream/40">
                             <Image
-                              src={item.mainImageUrl || '/images/hero-banner.jpg'}
+                              src={item.mainImageUrl || '/images/herobanner.webp'}
                               alt={item.name}
                               fill
                               className="object-cover"

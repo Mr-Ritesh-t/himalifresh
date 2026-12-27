@@ -538,7 +538,7 @@ export default function CheckoutPage() {
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
                       <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-himali-cream/50">
                         <Image
-                          src={item.mainImageUrl || '/images/hero-banner.jpg'}
+                          src={item.mainImageUrl || '/images/herobanner.webp'}
                           alt={item.name}
                           fill
                           className="object-cover"

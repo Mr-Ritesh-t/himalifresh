@@ -32,17 +32,26 @@ async function getHomepageData() {
         orderBy: { createdAt: 'desc' },
       }),
     ]);
-    return { settings, categories, featuredProducts };
+    let resolvedFeatured = featuredProducts;
+    if (resolvedFeatured.length === 0) {
+      resolvedFeatured = await prisma.product.findMany({
+        where: { isActive: true, isAvailable: true },
+        include: { category: true },
+        take: 6,
+        orderBy: { createdAt: 'desc' },
+      });
+    }
+    return { settings, categories, featuredProducts: resolvedFeatured, dbFallback: false };
   } catch (error) {
     if (process.env.DATABASE_URL) {
       console.warn('Database fallback during homepage render:', error);
     }
-    return { settings: null, categories: [], featuredProducts: [] };
+    return { settings: null, categories: [], featuredProducts: [], dbFallback: true };
   }
 }
 
 export default async function HomePage() {
-  const { settings, categories, featuredProducts } = await getHomepageData();
+  const { settings, categories, featuredProducts, dbFallback } = await getHomepageData();
 
   const heroDescription =
     settings?.homepageDescription ||
@@ -55,7 +64,7 @@ export default async function HomePage() {
     <div className="min-h-screen flex flex-col bg-white">
       <Header settings={settings || undefined} />
 
-      <main className="flex-1">
+      <main className="flex-1" data-db-fallback={dbFallback ? '1' : undefined}>
 
         {/*â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
             HERO BANNER â€” text left, image right
@@ -68,7 +77,7 @@ export default async function HomePage() {
               alt="Himalayan Mountain Range"
               fill
               priority
-              unoptimized
+              sizes="100vw"
               className="object-cover object-bottom"
             />
             {/* Soft text-area contrast vignette â€” darkens behind text, but fades to 100% transparent well before the bottom torn-paper edge and jars */}
@@ -184,7 +193,7 @@ export default async function HomePage() {
             </div>
 
             {/* Category Horizontal Scroll on Mobile, Grid on Tablet/Desktop */}
-            <div className="flex sm:grid sm:grid-cols-4 lg:grid-cols-11 gap-2.5 sm:gap-3 overflow-x-auto sm:overflow-visible no-scrollbar pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth">
+            <div className="flex sm:grid sm:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3 overflow-x-auto sm:overflow-visible no-scrollbar pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth">
               {categories.map((cat) => (
                 <CategoryCard key={cat.id} category={cat} />
               ))}
@@ -219,11 +228,26 @@ export default async function HomePage() {
             </div>
 
             {/* Product Grid â€” 3 cols mobile, 6 cols desktop */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-6">
-              {featuredProducts.map((prod) => (
-                <ProductCard key={prod.id} product={prod} />
-              ))}
-            </div>
+            {featuredProducts.length > 0 ? (
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-6">
+                {featuredProducts.map((prod) => (
+                  <ProductCard key={prod.id} product={prod} />
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-[#E8DFC8] bg-white p-8 text-center">
+                <p className="text-sm text-gray-600 mb-4">
+                  Explore our full collection of authentic Himalayan pickles, spices, and organic produce.
+                </p>
+                <Link
+                  href="/shop"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#064B32] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#073D2B] transition-colors"
+                >
+                  <span>Browse All Products</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            )}
           </div>
         </section>
 

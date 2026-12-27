@@ -122,6 +122,14 @@ const worker = {
 
     if (response.status === 200) {
       try {
+        const contentType = response.headers.get('content-type') || '';
+        if (isCatalog && contentType.includes('text/html')) {
+          const html = await response.clone().text();
+          if (html.includes('data-db-fallback="1"')) {
+            return withHeader(response, 'X-Edge-Cache', 'BYPASS-FALLBACK');
+          }
+        }
+
         const headers = new Headers(response.headers);
         // Strip Set-Cookie before storing in shared edge cache
         headers.delete('set-cookie');

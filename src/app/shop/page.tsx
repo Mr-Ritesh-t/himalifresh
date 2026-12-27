@@ -314,7 +314,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                   href={buildFilterUrl({ q: undefined })}
                   className="inline-flex items-center gap-1 rounded-full bg-himali-cream px-3 py-1 text-xs font-medium text-himali-dark hover:bg-himali-border"
                 >
-                  <span>Query: "{q}"</span>
+                  <span>Query: &ldquo;{q}&rdquo;</span>
                   <X className="h-3 w-3" />
                 </Link>
               )}
@@ -444,7 +444,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                     <div className="mt-12 text-center">
                       <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 border border-himali-border text-xs text-himali-muted shadow-xs">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                        You've viewed all {displayProducts.length} products
+                        You&apos;ve viewed all {displayProducts.length} products
                       </div>
                     </div>
                   )}
