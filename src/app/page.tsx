@@ -193,7 +193,7 @@ export default async function HomePage() {
             </div>
 
             {/* Category Horizontal Scroll on Mobile, Grid on Tablet/Desktop */}
-            <div className="flex sm:grid sm:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3 overflow-x-auto sm:overflow-visible no-scrollbar pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth">
+            <div className="flex sm:grid sm:grid-cols-4 lg:grid-cols-11 gap-2.5 sm:gap-3 overflow-x-auto sm:overflow-visible no-scrollbar pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth">
               {categories.map((cat) => (
                 <CategoryCard key={cat.id} category={cat} />
               ))}
