@@ -129,7 +129,7 @@ export default async function HomePage() {
                     className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#064B32] border border-white/30 px-4 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg transition-all hover:bg-[#073D2B] hover:scale-105"
                   >
                     <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                    <span>Shop Now â†’</span>
+                    <span>Shop Now</span>
                   </Link>
                   <Link
                     href="/about"
